@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Haldoren — Motion Design Portfolio</title>
+<title>Achmad Aditya — Digital Marketing &amp; Paid Ads Portfolio</title>
 <script>document.documentElement.classList.add('js');</script>
 <style>
 @font-face {
@@ -40,7 +40,7 @@
   --mint: #cfeee0;
   --ink: #0d0f0e;
   --n: min(calc(100vw / 1440), calc(100vh / 900));
-  --glide: 1.6s;
+  --glide: 1.15s;
   --mbs: 1;
   --th: 182px;
 }
@@ -129,8 +129,8 @@ html, body {
     --ms var(--glide) cubic-bezier(.65, 0, .35, 1);
 }
 
-/* Shared edge fade mask (plate, trans, caseplate only — never cut) */
-.plate, .trans, .caseplate {
+/* Shared edge fade mask (plate & caseplate only — never cut) */
+.plate, .caseplate {
   -webkit-mask-image:
     linear-gradient(180deg,
       transparent calc(var(--o, 0px) + var(--m0)),
@@ -235,7 +235,7 @@ html, body {
 
 .badge .card h4 {
   margin: 0;
-  font-size: 30px;
+  font-size: 28px;
   line-height: 0.95;
   font-weight: 800;
   letter-spacing: -0.5px;
@@ -244,7 +244,7 @@ html, body {
 .badge .card .yr {
   position: absolute;
   right: 16px;
-  top: 62px;
+  top: 60px;
   font-size: 11px;
   font-weight: 700;
 }
@@ -253,9 +253,9 @@ html, body {
   margin-top: 12px;
   padding-top: 5px;
   border-top: 1px solid #222;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.15px;
 }
 
 .badge .card .ph {
@@ -264,17 +264,18 @@ html, body {
   margin: 12px auto;
   border-radius: 6px;
   background-color: #dfe4e1;
-  background-size: 471px 313px;
-  background-position: -212px -16px;
+  background-size: cover;
+  background-position: center top;
   background-repeat: no-repeat;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
 }
 
 .badge .card .row {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  font-size: 9px;
+  gap: 6px;
+  font-size: 8.8px;
   font-weight: 700;
   padding: 6px 0 3px;
   border-bottom: 1.5px dotted #333;
@@ -282,6 +283,8 @@ html, body {
 
 .badge .card .row b {
   font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .badge .hit {
@@ -294,7 +297,8 @@ html, body {
   cursor: grab;
 }
 
-body.is-case .badge .hit {
+body.is-case .badge .hit,
+body.modal-open .badge .hit {
   pointer-events: none;
 }
 
@@ -304,28 +308,15 @@ body.is-case .badge .hit {
   top: 148px;
   z-index: 6;
   font-family: 'Caveat Brush', cursive;
-  font-size: 82px;
+  font-size: 78px;
   line-height: 1;
   color: #fff;
   letter-spacing: -0.5px;
   transform: rotate(-8deg);
   transform-origin: 0 50%;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, .18);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .24);
   white-space: nowrap;
   pointer-events: none;
-}
-
-.trans {
-  position: absolute;
-  inset: 0;
-  width: 1440px;
-  height: 810px;
-  object-fit: cover;
-  opacity: 0;
-  z-index: 6;
-  pointer-events: none;
-  --o: 0px;
-  --ob: 0px;
 }
 
 .caseplate {
@@ -342,6 +333,7 @@ body.is-case .badge .hit {
   --ob: 40.78px;
 }
 
+/* Laptop Display Screen: 894.4 x 604.7 frame units */
 .screen {
   position: absolute;
   left: 272.8px;
@@ -349,21 +341,11 @@ body.is-case .badge .hit {
   width: 894.4px;
   height: 604.7px;
   border-radius: 3px;
-  background: #000;
+  background: #07120d;
   overflow: hidden;
   opacity: 0;
   z-index: 8;
   pointer-events: none;
-}
-
-.screen video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #000;
-  opacity: 0;
 }
 
 .screen .flash {
@@ -371,7 +353,7 @@ body.is-case .badge .hit {
   inset: 0;
   background: #fff;
   opacity: 0;
-  z-index: 2;
+  z-index: 4;
   pointer-events: none;
 }
 
@@ -379,9 +361,247 @@ body.is-case .badge .hit {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 5;
   pointer-events: none;
   background: linear-gradient(115deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, 0) 38%);
+}
+
+/* Animated Campaign Dashboards inside .screen */
+.dash {
+  position: absolute;
+  inset: 0;
+  padding: 26px 34px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 85% 15%, var(--accent-soft, rgba(64, 214, 146, .16)) 0%, transparent 48%),
+    linear-gradient(160deg, #091711 0%, #060e0b 100%);
+  color: #f2f7f4;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dash-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  padding-bottom: 14px;
+}
+
+.dash-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dash-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: block;
+  background: rgba(255, 255, 255, .16);
+}
+
+.dash-dots i:first-child { background: #ff5f57; }
+.dash-dots i:nth-child(2) { background: #febc2e; }
+.dash-dots i:nth-child(3) { background: #28c840; }
+
+.dash-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .12);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent, #7ce8b4);
+}
+
+.dash-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent, #7ce8b4);
+  box-shadow: 0 0 10px var(--accent, #7ce8b4);
+}
+
+.dash-period {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, .52);
+  text-transform: uppercase;
+}
+
+.dash-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.dash-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .56);
+}
+
+.dash-big {
+  font-family: 'Anton', sans-serif;
+  font-size: 92px;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  color: #fff;
+  margin: 8px 0 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.dash-big small {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent, #7ce8b4);
+  letter-spacing: 0.02em;
+}
+
+.dash-sub {
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, .74);
+  max-width: 420px;
+}
+
+.dash-chart-box {
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 10px;
+  padding: 16px 18px 14px;
+}
+
+.dash-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .58);
+  margin-bottom: 12px;
+}
+
+.dash-chart-head span:last-child {
+  color: var(--accent, #7ce8b4);
+}
+
+.dash-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 144px;
+  padding-top: 8px;
+}
+
+.dash-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  height: 100%;
+}
+
+.dash-bar {
+  width: 100%;
+  border-radius: 5px 5px 2px 2px;
+  background: rgba(255, 255, 255, .14);
+  height: var(--h, 40%);
+  transform-origin: bottom;
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.dash-bar.hi {
+  background: linear-gradient(180deg, var(--accent, #7ce8b4) 0%, rgba(124, 232, 180, .35) 100%);
+  box-shadow: 0 0 22px var(--accent-soft, rgba(124, 232, 180, .25));
+}
+
+.dash-bar-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .5);
+  letter-spacing: 0.04em;
+}
+
+.dash-svg {
+  width: 100%;
+  height: 144px;
+  display: block;
+}
+
+.dash-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.kpi {
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.kpi-l {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .5);
+}
+
+.kpi-v {
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.kpi-d {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent, #7ce8b4);
+}
+
+.dash-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .48);
+}
+
+.dash-foot b {
+  color: rgba(255, 255, 255, .86);
+  font-weight: 700;
 }
 
 .screen-hit {
@@ -397,6 +617,10 @@ body.is-case .badge .hit {
 
 body.is-case .screen-hit {
   display: block;
+}
+
+body.modal-open .screen-hit {
+  display: none;
 }
 
 /* Viewport-pinned UI */
@@ -436,7 +660,8 @@ body.is-case .screen-hit {
     0 calc(6 * var(--n)) calc(14 * var(--n)) rgba(0, 0, 0, .18);
   transition:
     transform .25s cubic-bezier(.2, .8, .2, 1),
-    box-shadow .25s cubic-bezier(.2, .8, .2, 1);
+    box-shadow .25s cubic-bezier(.2, .8, .2, 1),
+    background-color .2s ease;
 }
 
 .tag:hover {
@@ -451,9 +676,13 @@ body.is-case .screen-hit {
   box-shadow: 0 calc(1 * var(--n)) 0 rgba(0, 0, 0, .18);
 }
 
+.tag.is-active {
+  background: var(--mint);
+}
+
 .t1 { left: calc(30 * var(--n)); top: calc(7 * var(--n)); }
-.t2 { left: calc(233 * var(--n)); top: calc(7 * var(--n)); }
-.t3 { right: calc(244 * var(--n)); top: calc(7 * var(--n)); }
+.t2 { left: calc(190 * var(--n)); top: calc(7 * var(--n)); }
+.t3 { right: calc(236 * var(--n)); top: calc(7 * var(--n)); }
 .t4 { right: calc(32 * var(--n)); top: calc(7 * var(--n)); }
 
 /* Centre logo */
@@ -526,7 +755,8 @@ body.is-case .logo {
 }
 
 body.is-case .hint,
-body.busy .hint {
+body.busy .hint,
+body.modal-open .hint {
   visibility: hidden;
 }
 
@@ -565,7 +795,7 @@ body.busy .hint {
   margin: 0;
   font-family: 'Anton', sans-serif;
   font-weight: 400;
-  font-size: calc(50 * var(--n));
+  font-size: calc(46 * var(--n));
   line-height: 1;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -591,7 +821,7 @@ body.busy .hint {
   position: absolute;
   left: calc(28 * var(--n));
   top: calc(326 * var(--n));
-  width: calc(172 * var(--n));
+  width: calc(192 * var(--n));
   color: #fff;
   pointer-events: none;
 }
@@ -610,7 +840,7 @@ body.busy .hint {
 .desc p {
   margin: calc(14 * var(--n)) 0 0;
   font-size: calc(15 * var(--n));
-  line-height: 1.36;
+  line-height: 1.38;
   font-weight: 500;
   color: rgba(255, 255, 255, .92);
 }
@@ -704,6 +934,455 @@ body.is-case .nav-case.prev.dim {
   color: #fff;
 }
 
+/* ================= Editorial CV & Contact Modals ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(6, 26, 18, .76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .28s ease, visibility .28s ease;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: pan-y;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.sheet {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: min(86vh, 840px);
+  background: #f7faf8;
+  color: var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, .48);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px) scale(.985);
+  transition: transform .32s cubic-bezier(.2, .8, .2, 1);
+}
+
+.modal-backdrop.open .sheet {
+  transform: translateY(0) scale(1);
+}
+
+.sheet.sheet-sm {
+  width: min(560px, 100%);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 18px;
+  background: #0e3827;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  flex-shrink: 0;
+}
+
+.sheet-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.sheet-title {
+  margin: 4px 0 0;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.sheet-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .82);
+}
+
+.sheet-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .32);
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+.sheet-close:hover {
+  background: #fff;
+  color: var(--green-800);
+  transform: scale(1.06);
+}
+
+.sheet-body {
+  padding: 24px 28px 28px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.cv-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.cv-stat {
+  background: #fff;
+  border: 1px solid #d9e6df;
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+
+.cv-stat b {
+  display: block;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.05;
+  color: var(--green-800);
+}
+
+.cv-stat span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #465850;
+}
+
+.cv-sec {
+  margin-top: 22px;
+}
+
+.cv-sec:first-child {
+  margin-top: 0;
+}
+
+.cv-sec h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-700);
+  padding-bottom: 6px;
+  border-bottom: 1.5px dotted #9db6aa;
+}
+
+.cv-summary {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: #1f2b25;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.skill-card {
+  background: #fff;
+  border: 1px solid #dce8e1;
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+
+.skill-card strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--green-800);
+  margin-bottom: 4px;
+}
+
+.skill-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #2c3a33;
+}
+
+.exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exp-item {
+  background: #fff;
+  border: 1px solid #dce8e1;
+  border-left: 3.5px solid var(--green-800);
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+
+.exp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.exp-role {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.exp-date {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green-700);
+  background: #e6f4ec;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.exp-org {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5e55;
+}
+
+.exp-ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #25322b;
+}
+
+.exp-ul li + li {
+  margin-top: 4px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.mini-card {
+  background: #fff;
+  border: 1px solid #dce8e1;
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+
+.mini-card b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.mini-card small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #4b5e55;
+  line-height: 1.4;
+}
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1.5px dotted #9db6aa;
+}
+
+.btn-solid, .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 3px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .18s ease, background-color .18s ease;
+}
+
+.btn-solid {
+  background: var(--green-800);
+  color: #fff;
+  border: 0;
+}
+
+.btn-solid:hover {
+  background: var(--green-700);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--green-800);
+  border: 1.5px solid var(--green-800);
+}
+
+.btn-outline:hover {
+  background: #e9f6ef;
+  transform: translateY(-1px);
+}
+
+/* Contact Modal specific */
+.contact-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1.5px dotted #9db6aa;
+}
+
+.contact-avatar {
+  width: 66px;
+  height: 78px;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: center top;
+  background: #dfe4e1;
+  border: 1px solid #cddbd3;
+  flex-shrink: 0;
+}
+
+.contact-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green-700);
+  background: #e4f4ec;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.contact-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1b9b59;
+}
+
+.contact-name {
+  margin: 6px 0 2px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.contact-role {
+  margin: 0;
+  font-size: 13px;
+  color: #465850;
+}
+
+.contact-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.c-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #dce8e1;
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+
+.c-row-l span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a6d64;
+}
+
+.c-row-l a, .c-row-l strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.c-row-l a:hover {
+  color: var(--green-700);
+  text-decoration: underline;
+}
+
+.copy-btn {
+  border: 1px solid #c6d9ce;
+  background: #f4faf6;
+  color: var(--green-800);
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color .15s ease;
+}
+
+.copy-btn:hover {
+  background: var(--mint);
+}
+
 /* Small screens (<= 820px) */
 @media (max-width: 820px) {
   :root {
@@ -720,7 +1399,7 @@ body.is-case .nav-case.prev.dim {
     inset: 0;
     background: linear-gradient(180deg, #1b4a34 0%, #1b4a34 55%, #2f6a50 80%, #7fb79d 100%);
     opacity: 0;
-    transition: opacity var(--glide, 1.6s) cubic-bezier(.65, 0, .35, 1);
+    transition: opacity var(--glide, 1.15s) cubic-bezier(.65, 0, .35, 1);
     pointer-events: none;
   }
 
@@ -789,13 +1468,13 @@ body.is-case .nav-case.prev.dim {
     right: 6vw;
     top: calc(12px + 96 * var(--n) + 14vw);
     font-family: 'Caveat Brush', cursive;
-    font-size: 15vw;
+    font-size: 13.5vw;
     line-height: 1;
     color: #fff;
     letter-spacing: -0.5px;
     transform: rotate(-7deg);
     transform-origin: 100% 50%;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .22);
     white-space: nowrap;
     pointer-events: none;
   }
@@ -842,7 +1521,7 @@ body.is-case .nav-case.prev.dim {
   .ticket .h4 { right: 10px; bottom: 10px; }
 
   .ticket h2 {
-    font-size: 38px;
+    font-size: 36px;
   }
 
   .ticket .rows {
@@ -927,6 +1606,27 @@ body.is-case .nav-case.prev.dim {
     width: 1.5px;
     height: 18px;
   }
+
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .sheet-head {
+    padding: 18px 18px 14px;
+  }
+
+  .sheet-body {
+    padding: 18px;
+  }
+
+  .cv-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skill-grid,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Reduced motion */
@@ -940,9 +1640,9 @@ body.is-case .nav-case.prev.dim {
 </head>
 <body>
 
-<main class="stage" aria-label="Haldoren Motion Design Portfolio">
+<main class="stage" aria-label="Achmad Aditya Digital Marketing Portfolio">
   <div class="frame d-fade">
-    <img class="plate" alt="Haldoren in a green studio holding a retro phone and an open silver laptop" decoding="async" fetchpriority="high">
+    <img class="plate" src="assets/aditya-plate.webp?v=3" alt="Achmad Aditya Ashadul Ushud in a deep-green studio" decoding="async" fetchpriority="high">
 
     <svg class="wm pre" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -952,50 +1652,198 @@ body.is-case .nav-case.prev.dim {
           <stop offset="1" stop-color="#d7e6de" stop-opacity="0.28"/>
         </linearGradient>
       </defs>
-      <text x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmg)">HALDOREN</text>
+      <text x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmg)">ADITYA</text>
     </svg>
 
-    <img class="cut" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+    <img class="cut" src="assets/aditya-cut.webp?v=3" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
 
     <div class="badge pre">
-      <img class="badge-img" alt="Haldoren designer ID lanyard badge" decoding="async">
+      <img class="badge-img" alt="Achmad Aditya ID lanyard badge" decoding="async">
       <div class="card">
-        <h4>DESIGNER<br>CARD</h4>
+        <h4>MARKETER<br>CARD</h4>
         <div class="yr">2026</div>
-        <div class="role">ART DIRECTOR // DESIGNER</div>
+        <div class="role">PAID ADS // E-COMMERCE GROWTH</div>
         <div class="ph" aria-hidden="true"></div>
-        <div class="row"><span>NAME</span><b>E. HALDOREN</b></div>
-        <div class="row"><span>FOCUS</span><b>MOTION DESIGN</b></div>
-        <div class="row"><span>TG</span><b>@HALDOREN.MOTION</b></div>
-        <div class="row"><span>EMAIL</span><b>HI@HALDOREN.STUDIO</b></div>
+        <div class="row"><span>NAME</span><b>ACHMAD ADITYA</b></div>
+        <div class="row"><span>FOCUS</span><b>META · GOOGLE · TIKTOK</b></div>
+        <div class="row"><span>BASE</span><b>BANTEN, INDONESIA</b></div>
+        <div class="row"><span>WA</span><b>+62 878 7767 8599</b></div>
       </div>
       <div class="hit" aria-hidden="true"></div>
     </div>
 
-    <div class="script pre">motion-design</div>
-
-    <video class="trans" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="script pre">digital-marketing</div>
 
     <img class="caseplate" alt="Silver laptop centred on a deep green studio backdrop" decoding="async">
 
     <div class="screen">
-      <video class="cv" crossorigin="anonymous" muted loop playsinline preload="none"></video>
-      <video class="cv" crossorigin="anonymous" muted loop playsinline preload="none"></video>
-      <video class="cv" crossorigin="anonymous" muted loop playsinline preload="none"></video>
+      <!-- Case 1: Shopee Ads -->
+      <div class="dash" style="--accent:#ff7a50;--accent-soft:rgba(255,122,80,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">Shopee Ads · Live Attribution</div>
+          <div class="dash-period">3-Month Window</div>
+        </div>
+        <div class="dash-hero">
+          <div>
+            <div class="dash-eyebrow">Return On Ad Spend</div>
+            <div class="dash-big">10.79× <small>ROAS</small></div>
+            <div class="dash-sub">Scaled high-intent marketplace search &amp; discovery campaigns generating Rp139.4M in tracked revenue from Rp12.9M spend.</div>
+          </div>
+          <div class="dash-chart-box">
+            <div class="dash-chart-head"><span>Ad-Attributed Sales Trend</span><span>Rp139.4M Total</span></div>
+            <svg class="dash-svg" viewBox="0 0 320 144" fill="none">
+              <defs>
+                <linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff7a50" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#ff7a50" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="36" x2="320" y2="36" stroke="rgba(255,255,255,.07)" stroke-dasharray="4 4"/>
+              <line x1="0" y1="78" x2="320" y2="78" stroke="rgba(255,255,255,.07)" stroke-dasharray="4 4"/>
+              <line x1="0" y1="120" x2="320" y2="120" stroke="rgba(255,255,255,.09)"/>
+              <path d="M8 114 C48 108, 72 94, 112 82 C152 70, 184 56, 224 38 C260 22, 288 18, 312 12 L312 120 L8 120 Z" fill="url(#sg1)"/>
+              <path d="M8 114 C48 108, 72 94, 112 82 C152 70, 184 56, 224 38 C260 22, 288 18, 312 12" stroke="#ff7a50" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="312" cy="12" r="5" fill="#fff" stroke="#ff7a50" stroke-width="3"/>
+              <text x="8" y="138" fill="rgba(255,255,255,.45)" font-size="10" font-family="Inter Tight" font-weight="600">MONTH 1</text>
+              <text x="136" y="138" fill="rgba(255,255,255,.45)" font-size="10" font-family="Inter Tight" font-weight="600">MONTH 2</text>
+              <text x="266" y="138" fill="rgba(255,255,255,.45)" font-size="10" font-family="Inter Tight" font-weight="600">MONTH 3</text>
+            </svg>
+          </div>
+        </div>
+        <div class="dash-kpis">
+          <div class="kpi"><div class="kpi-l">Ad Spend</div><div class="kpi-v">Rp12.9M</div><div class="kpi-d">Disciplined pacing</div></div>
+          <div class="kpi"><div class="kpi-l">Attributed Sales</div><div class="kpi-v">Rp139.4M</div><div class="kpi-d">10.79× efficiency</div></div>
+          <div class="kpi"><div class="kpi-l">Clicks / CTR</div><div class="kpi-v">38K</div><div class="kpi-d">3.33% click rate</div></div>
+          <div class="kpi"><div class="kpi-l">Orders</div><div class="kpi-v">2,000+</div><div class="kpi-d">Direct conversions</div></div>
+        </div>
+        <div class="dash-foot">
+          <span>Account: <b>Achmad Aditya · E-commerce Growth</b></span>
+          <span>Full dashboards: <b>aditya.indo-jurnal.com</b></span>
+        </div>
+      </div>
+
+      <!-- Case 2: TikTok Ads (GMV Max) -->
+      <div class="dash" style="--accent:#52e3c2;--accent-soft:rgba(82,227,194,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">TikTok Ads · GMV Max</div>
+          <div class="dash-period">QoQ Performance Lift</div>
+        </div>
+        <div class="dash-hero">
+          <div>
+            <div class="dash-eyebrow">Campaign ROI</div>
+            <div class="dash-big">6.54 <small>+131% LIFT</small></div>
+            <div class="dash-sub">Transitioned creative &amp; bidding to GMV Max, expanding order volume by 70% while slashing cost per order by 65.6%.</div>
+          </div>
+          <div class="dash-chart-box">
+            <div class="dash-chart-head"><span>Orders vs Prior 3 Months</span><span>+70% Growth</span></div>
+            <div class="dash-bars">
+              <div class="dash-bar-col"><div class="dash-bar" style="--h:42%"></div><div class="dash-bar-lbl">M-3</div></div>
+              <div class="dash-bar-col"><div class="dash-bar" style="--h:48%"></div><div class="dash-bar-lbl">M-2</div></div>
+              <div class="dash-bar-col"><div class="dash-bar" style="--h:54%"></div><div class="dash-bar-lbl">M-1</div></div>
+              <div class="dash-bar-col"><div class="dash-bar hi" style="--h:76%"></div><div class="dash-bar-lbl">GMV 1</div></div>
+              <div class="dash-bar-col"><div class="dash-bar hi" style="--h:88%"></div><div class="dash-bar-lbl">GMV 2</div></div>
+              <div class="dash-bar-col"><div class="dash-bar hi" style="--h:100%"></div><div class="dash-bar-lbl">GMV 3</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-kpis">
+          <div class="kpi"><div class="kpi-l">Ad Spend</div><div class="kpi-v">Rp7.0M</div><div class="kpi-d">GMV Max optimized</div></div>
+          <div class="kpi"><div class="kpi-l">Orders</div><div class="kpi-v">1,386</div><div class="kpi-d">+70% vs prior 3 mo</div></div>
+          <div class="kpi"><div class="kpi-l">Cost / Order</div><div class="kpi-v">Rp5,081</div><div class="kpi-d">−65.6% CPA drop</div></div>
+          <div class="kpi"><div class="kpi-l">ROI Growth</div><div class="kpi-v">+131%</div><div class="kpi-d">6.54 blended ROI</div></div>
+        </div>
+        <div class="dash-foot">
+          <span>Account: <b>Achmad Aditya · TikTok Shop Scaling</b></span>
+          <span>Full dashboards: <b>aditya.indo-jurnal.com</b></span>
+        </div>
+      </div>
+
+      <!-- Case 3: Google Ads -->
+      <div class="dash" style="--accent:#6cb4ff;--accent-soft:rgba(108,180,255,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">Google Ads · SEM Search</div>
+          <div class="dash-period">High-Intent Capture</div>
+        </div>
+        <div class="dash-hero">
+          <div>
+            <div class="dash-eyebrow">Search Click-Through Rate</div>
+            <div class="dash-big">6.72% <small>CTR</small></div>
+            <div class="dash-sub">Managed Rp34.6M in high-intent search budgets with tightly structured ad groups, ad copy testing and negative keyword sculpting.</div>
+          </div>
+          <div class="dash-chart-box">
+            <div class="dash-chart-head"><span>Search Funnel Efficiency</span><span>26.5K Clicks</span></div>
+            <div class="dash-bars">
+              <div class="dash-bar-col"><div class="dash-bar hi" style="--h:100%"></div><div class="dash-bar-lbl">395K Imp</div></div>
+              <div class="dash-bar-col"><div class="dash-bar hi" style="--h:72%"></div><div class="dash-bar-lbl">Top Pos</div></div>
+              <div class="dash-bar-col"><div class="dash-bar hi" style="--h:56%"></div><div class="dash-bar-lbl">6.72% CTR</div></div>
+              <div class="dash-bar-col"><div class="dash-bar hi" style="--h:44%"></div><div class="dash-bar-lbl">26.5K Clks</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-kpis">
+          <div class="kpi"><div class="kpi-l">Managed Spend</div><div class="kpi-v">Rp34.6M</div><div class="kpi-d">Search &amp; SEM</div></div>
+          <div class="kpi"><div class="kpi-l">Impressions</div><div class="kpi-v">395K</div><div class="kpi-d">High-intent queries</div></div>
+          <div class="kpi"><div class="kpi-l">Total Clicks</div><div class="kpi-v">26.5K</div><div class="kpi-d">Qualified traffic</div></div>
+          <div class="kpi"><div class="kpi-l">Average CTR</div><div class="kpi-v">6.72%</div><div class="kpi-d">Above benchmark</div></div>
+        </div>
+        <div class="dash-foot">
+          <span>Account: <b>Achmad Aditya · Google Search &amp; SEM</b></span>
+          <span>Full dashboards: <b>aditya.indo-jurnal.com</b></span>
+        </div>
+      </div>
+
+      <!-- Case 4: Meta Ads -->
+      <div class="dash" style="--accent:#86a8ff;--accent-soft:rgba(134,168,255,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">Meta Ads · Full-Funnel Pixel</div>
+          <div class="dash-period">Aug – Nov 2026 &amp; Multi-Campaign</div>
+        </div>
+        <div class="dash-hero">
+          <div>
+            <div class="dash-eyebrow">E-Book Pixel Funnel</div>
+            <div class="dash-big">727 <small>PURCHASES</small></div>
+            <div class="dash-sub">End-to-end landing page + Meta Pixel funnel achieving Rp290/LPV and Rp439/purchase on Rp319K spend, alongside ultra-low-cost reach campaigns.</div>
+          </div>
+          <div class="dash-chart-box">
+            <div class="dash-chart-head"><span>Multi-Campaign Efficiency</span><span>Rp30K–1.5M / Camp.</span></div>
+            <div class="dash-bars">
+              <div class="dash-bar-col"><div class="dash-bar hi" style="--h:100%"></div><div class="dash-bar-lbl">174K Thru</div></div>
+              <div class="dash-bar-col"><div class="dash-bar hi" style="--h:76%"></div><div class="dash-bar-lbl">83K Clks</div></div>
+              <div class="dash-bar-col"><div class="dash-bar hi" style="--h:54%"></div><div class="dash-bar-lbl">Rp290 LPV</div></div>
+              <div class="dash-bar-col"><div class="dash-bar hi" style="--h:42%"></div><div class="dash-bar-lbl">727 Sales</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-kpis">
+          <div class="kpi"><div class="kpi-l">Cost / Purchase</div><div class="kpi-v">Rp439</div><div class="kpi-d">Rp319K funnel spend</div></div>
+          <div class="kpi"><div class="kpi-l">Landing View</div><div class="kpi-v">Rp290</div><div class="kpi-d">Meta Pixel tracked</div></div>
+          <div class="kpi"><div class="kpi-l">ThruPlays</div><div class="kpi-v">174.6K</div><div class="kpi-d">Rp9 per ThruPlay</div></div>
+          <div class="kpi"><div class="kpi-l">Link Clicks</div><div class="kpi-v">83.1K</div><div class="kpi-d">Rp43 per link click</div></div>
+        </div>
+        <div class="dash-foot">
+          <span>Account: <b>Achmad Aditya · Meta Ads &amp; Funnels</b></span>
+          <span>Full dashboards: <b>aditya.indo-jurnal.com</b></span>
+        </div>
+      </div>
+
       <div class="flash"></div>
     </div>
 
-    <div class="screen-hit" role="button" tabindex="0" aria-label="Next case"></div>
+    <div class="screen-hit" role="button" tabindex="0" aria-label="Next campaign case"></div>
   </div>
 </main>
 
 <div class="ui">
-  <button class="tag t1 pre" type="button">my studio</button>
-  <button class="tag t2 pre" type="button">portfolio</button>
-  <a class="tag t3 pre" href="#contacts">contacts</a>
-  <a class="tag t4 pre" href="#discuss">discuss a project</a>
+  <button class="tag t1 pre" type="button">home</button>
+  <button class="tag t2 pre" type="button">campaigns</button>
+  <button class="tag t3 pre" type="button">cv &amp; skills</button>
+  <button class="tag t4 pre" type="button">discuss a project</button>
 
-  <button class="logo" type="button" aria-label="Back to studio">HALDOREN</button>
+  <button class="logo" type="button" aria-label="Back to hero">ADITYA</button>
 
   <svg class="m-wm m-only pre" viewBox="0 0 1440 240" aria-hidden="true">
     <defs>
@@ -1005,10 +1853,10 @@ body.is-case .nav-case.prev.dim {
         <stop offset="1" stop-color="#d7e6de" stop-opacity="0.3"/>
       </linearGradient>
     </defs>
-    <text x="10" y="210" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#mwmg)">HALDOREN</text>
+    <text x="10" y="210" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#mwmg)">ADITYA</text>
   </svg>
 
-  <div class="m-script m-only pre" aria-hidden="true">motion-design</div>
+  <div class="m-script m-only pre" aria-hidden="true">digital-marketing</div>
   <div class="m-badge m-only" aria-hidden="true"></div>
 
   <aside class="ticket" aria-live="polite">
@@ -1030,14 +1878,14 @@ body.is-case .nav-case.prev.dim {
     <div class="num"></div>
   </section>
 
-  <button class="nav-case prev" type="button" aria-label="Previous case">
+  <button class="nav-case prev" type="button" aria-label="Previous campaign">
     <span class="c" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
     </span>
     <span class="lbl">previous <br>case</span>
   </button>
 
-  <button class="nav-case next" type="button" aria-label="Next case">
+  <button class="nav-case next" type="button" aria-label="Next campaign">
     <span class="c" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </span>
@@ -1046,7 +1894,190 @@ body.is-case .nav-case.prev.dim {
 
   <div class="hint pre" aria-hidden="true">
     <span class="line"></span>
-    <span>scroll into the work</span>
+    <span>scroll into the results</span>
+  </div>
+</div>
+
+<!-- CV & Experience Modal -->
+<div class="modal-backdrop" id="modal-cv" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-eyebrow">Curriculum Vitae · Banten, Indonesia</div>
+        <h2 class="sheet-title" id="cv-title">ACHMAD ADITYA ASHADUL USHUD</h2>
+        <div class="sheet-sub">Digital Marketing Specialist · Paid Ads (Meta, Google, TikTok, Shopee) · E-commerce Growth</div>
+      </div>
+      <button class="sheet-close" type="button" data-close aria-label="Close CV">&times;</button>
+    </div>
+    <div class="sheet-body">
+      <div class="cv-stats">
+        <div class="cv-stat"><b>10.79×</b><span>Shopee Peak ROAS</span></div>
+        <div class="cv-stat"><b>+131%</b><span>TikTok ROI Lift</span></div>
+        <div class="cv-stat"><b>20+ YRS</b><span>IT &amp; Education</span></div>
+        <div class="cv-stat"><b>M.KOM</b><span>Master of CS</span></div>
+      </div>
+
+      <div class="cv-sec">
+        <h3>Professional Summary</h3>
+        <p class="cv-summary">Digital marketer with 3 years of hands-on paid advertising and marketplace growth experience across Meta, Google, TikTok and Shopee Ads, backed by a Master’s in Computer Science and over 20 years in IT and education. Completed an Expert-level digital marketing certification program in 2026 (SEO, copywriting, landing pages, social media and Meta Ads). Combines data-driven optimization with team leadership, creative production (Canva, CapCut) and technical depth (WordPress, WooCommerce).</p>
+      </div>
+
+      <div class="cv-sec">
+        <h3>Core Competencies</h3>
+        <div class="skill-grid">
+          <div class="skill-card"><strong>Paid Advertising</strong><p>Meta Ads (Facebook &amp; Instagram), Google Ads / SEM, TikTok Ads (incl. GMV Max), Shopee Ads</p></div>
+          <div class="skill-card"><strong>Marketplace &amp; E-commerce</strong><p>Shopee, Tokopedia, TikTok Shop, WooCommerce; listing optimization &amp; conversion-rate improvement</p></div>
+          <div class="skill-card"><strong>Digital Marketing</strong><p>SEO, copywriting, landing pages, social media &amp; KOL management</p></div>
+          <div class="skill-card"><strong>Performance Analysis</strong><p>ROAS, ROI, CTR, cost per result; campaign reporting to stakeholders; Excel</p></div>
+          <div class="skill-card"><strong>Content, Creative &amp; Web</strong><p>Canva, Photoshop, CapCut, Filmora, VideoStudio · WordPress &amp; CMS management</p></div>
+          <div class="skill-card"><strong>Leadership</strong><p>Managing marketing &amp; IT teams, training and mentoring, stakeholder reporting</p></div>
+        </div>
+      </div>
+
+      <div class="cv-sec">
+        <h3>Professional Experience</h3>
+        <div class="exp-list">
+          <div class="exp-item">
+            <div class="exp-top">
+              <div class="exp-role">Digital Advertiser &amp; E-commerce Specialist</div>
+              <div class="exp-date">Nov 2023 – Present</div>
+            </div>
+            <div class="exp-org">Freelance · Tangerang</div>
+            <ul class="exp-ul">
+              <li>Plan, run and optimize paid campaigns on Meta, Google, TikTok and Shopee Ads focused on conversions and ROAS.</li>
+              <li>Manage and optimize product listings on Shopee, Tokopedia and TikTok Shop to increase visibility and sales.</li>
+              <li>Build traffic and conversion-rate strategies that improve the customer experience on online marketplaces.</li>
+              <li>Built a Meta Ads funnel for a digital e-book (Aug – Nov 2026): Rp290/landing page view, then 727 pixel-tracked purchases at Rp439 each on Rp319K spend.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-top">
+              <div class="exp-role">Digital Marketing Manager</div>
+              <div class="exp-date">Nov 2023 – Aug 2026</div>
+            </div>
+            <div class="exp-org">PT Hassana Boga Sejahtera · Tangerang</div>
+            <ul class="exp-ul">
+              <li>Developed and executed digital marketing strategy to grow online traffic, brand awareness and sales through Google, Meta and TikTok Ads.</li>
+              <li>Led the digital marketing team and coordinated campaign execution across channels.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-top">
+              <div class="exp-role">IT Manager</div>
+              <div class="exp-date">Jan 2018 – 2026</div>
+            </div>
+            <div class="exp-org">PT Hassana Boga Sejahtera · Tangerang</div>
+            <ul class="exp-ul">
+              <li>Led the IT department, running daily operations and aligning technology with business objectives.</li>
+              <li>Reported IT performance metrics to stakeholders to show the value of IT investments.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-sec">
+        <h3>Additional Experience</h3>
+        <div class="two-col">
+          <div class="mini-card">
+            <b>AI Trainer · Outlier (Dec 2024 – Present)</b>
+            <small>Contribute to AI model training and quality evaluation as a remote contractor.</small>
+          </div>
+          <div class="mini-card">
+            <b>Lecturer · Budi Luhur University (Sept 2004 – Present)</b>
+            <small>Teach and mentor Information Technology students in Jakarta.</small>
+          </div>
+          <div class="mini-card">
+            <b>Trainer · Dokter Bisnis Consultant (Jan 2013 – 2022)</b>
+            <small>Designed business &amp; learner-focused training programs and courses in Tangerang.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-sec">
+        <h3>Certifications, Education &amp; Languages</h3>
+        <div class="two-col">
+          <div class="mini-card">
+            <b>Digital Marketing Certification (Expert Level)</b>
+            <small>Karirnex by PT Ebiz Karisma Internasional · Nov 2026 (valid until Nov 2027) — 15h program covering SEO, copywriting, social media, KOL, landing pages &amp; Meta Ads.</small>
+          </div>
+          <div class="mini-card">
+            <b>Gemini Certified Educator</b>
+            <small>Google for Education · Jan 2026 (valid until Jan 2029) — Foundational Google AI proficiency in education.</small>
+          </div>
+          <div class="mini-card">
+            <b>Master of Computer Science (2010 – 2013)</b>
+            <small>Applied Computing Engineering · Budi Luhur University, Jakarta. Also holds Computer Degree (1998 – 2002).</small>
+          </div>
+          <div class="mini-card">
+            <b>Languages</b>
+            <small>Bahasa Indonesia (native) · English (intermediate, professional working use).</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn-solid" type="button" id="cv-to-campaigns">View Campaign Results</button>
+        <button class="btn-outline" type="button" id="cv-to-contact">Discuss a Project</button>
+        <a class="btn-outline" href="https://aditya.indo-jurnal.com" target="_blank" rel="noopener noreferrer">Full Dashboards (aditya.indo-jurnal.com)</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact / Discuss a Project Modal -->
+<div class="modal-backdrop" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+  <div class="sheet sheet-sm">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-eyebrow">Let’s Grow Your Revenue</div>
+        <h2 class="sheet-title" id="contact-title">DISCUSS A PROJECT</h2>
+        <div class="sheet-sub">Paid Ads Management · Marketplace Scaling · Conversion Funnels</div>
+      </div>
+      <button class="sheet-close" type="button" data-close aria-label="Close contact dialog">&times;</button>
+    </div>
+    <div class="sheet-body">
+      <div class="contact-profile">
+        <img class="contact-avatar" src="assets/aditya-badge.jpg" alt="Achmad Aditya Ashadul Ushud">
+        <div>
+          <span class="contact-status">Open for Projects &amp; Consulting</span>
+          <div class="contact-name">Achmad Aditya Ashadul Ushud</div>
+          <p class="contact-role">Digital Marketing Specialist · Banten, Indonesia</p>
+        </div>
+      </div>
+
+      <div class="contact-rows">
+        <div class="c-row">
+          <div class="c-row-l">
+            <span>WhatsApp / Phone</span>
+            <a href="https://wa.me/6287877678599" target="_blank" rel="noopener noreferrer">+62 878 7767 8599</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="+62 878 7767 8599">Copy</button>
+        </div>
+
+        <div class="c-row">
+          <div class="c-row-l">
+            <span>Email</span>
+            <a href="mailto:achmad.aditya@gmail.com">achmad.aditya@gmail.com</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="achmad.aditya@gmail.com">Copy</button>
+        </div>
+
+        <div class="c-row">
+          <div class="c-row-l">
+            <span>Campaign Dashboards &amp; Screenshots</span>
+            <a href="https://aditya.indo-jurnal.com" target="_blank" rel="noopener noreferrer">aditya.indo-jurnal.com</a>
+          </div>
+          <a class="copy-btn" href="https://aditya.indo-jurnal.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open</a>
+        </div>
+      </div>
+
+      <div class="sheet-actions">
+        <a class="btn-solid" href="https://wa.me/6287877678599?text=Halo%20Pak%20Aditya%2C%20saya%20tertarik%20diskusi%20tentang%20project%20Digital%20Marketing." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        <a class="btn-outline" href="mailto:achmad.aditya@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Digital%20Marketing">Send Email</a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1056,37 +2087,39 @@ body.is-case .nav-case.prev.dim {
 
   const HX = u => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=2048&q=85';
   const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
-  const R2 = 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/';
 
   const ASSETS = {
-    plate: HX(CF + 'hf_20261111_001031_a09dc558-2c69-4e05-83a4-5f01ebdd1363.png'),
+    plate: 'assets/aditya-plate.webp?v=3',
+    cut: 'assets/aditya-cut.webp?v=3',
+    avatar: 'assets/aditya-badge.jpg',
     casePlate: HX(CF + 'hf_20261111_001031_4a7c3fd9-2168-4219-9736-096a17bbb0e2.png'),
-    cut: HX(CF + 'hf_20261111_001143_ec356b1a-50a2-4b50-82fc-e346c914a406.png'),
-    badge: 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(CF + 'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png') + '&w=1200&q=85',
-    trans: CF + 'hf_20261111_001144_2b054228-95af-41d5-922d-b02979fe485b.mp4'
+    badge: 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(CF + 'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png') + '&w=1200&q=85'
   };
 
   const CASES = [
     {
-      video: R2 + 'vell-lookbook.mp4',
-      title: 'VELL LOOKBOOK',
-      rows: ['STUDIO VELL', 'E-COMMERCE', '2026'],
-      key: '// vell lookbook',
-      text: '\u2014 a runway lookbook where every look steps forward on scroll and the cart follows along.'
+      title: 'SHOPEE ADS',
+      rows: ['SPEND RP12.9M', 'ROAS 10.79×', '3 MONTHS'],
+      key: '// shopee ads',
+      text: '\u2014 Rp139.4M ad-attributed sales from Rp12.9M spend, driving 38K clicks (3.33% CTR) and 2K orders.'
     },
     {
-      video: R2 + 'vasari-vhs-hero.mp4',
-      title: 'VASARI SHELF',
-      rows: ['VASARI ARCHIVE', 'PORTFOLIO', '2026'],
-      key: '// vasari shelf',
-      text: '\u2014 a director\u2019s archive told as a shelf of tapes: pull one out and its story plays.'
+      title: 'TIKTOK GMV MAX',
+      rows: ['SPEND RP7.0M', 'ROI 6.54 (+131%)', 'E-COMMERCE'],
+      key: '// tiktok gmv max',
+      text: '\u2014 1,386 orders (+70% vs prior 3 months) while cutting cost per order by 65.6% down to Rp5,081.'
     },
     {
-      video: R2 + 'living-portrait-hero.mp4',
-      title: 'MINA PORTRAIT',
-      rows: ['MINA 3D', 'PERSONAL SITE', '2025'],
-      key: '// mina portrait',
-      text: '\u2014 a 3D creator\u2019s homepage where the portrait follows your cursor and pulls faces.'
+      title: 'GOOGLE ADS',
+      rows: ['SPEND RP34.6M', '6.72% CTR', 'SEM SEARCH'],
+      key: '// google ads',
+      text: '\u2014 high-intent search campaigns delivering 395K impressions and 26.5K qualified clicks at 6.72% CTR.'
+    },
+    {
+      title: 'META ADS',
+      rows: ['E-BOOK FUNNEL', '727 PURCHASES', 'AUG–NOV 2026'],
+      key: '// meta ads',
+      text: '\u2014 pixel-tracked e-book funnel converting 727 purchases at Rp439 on Rp319K spend, plus Rp9/ThruPlay reach.'
     }
   ];
 
@@ -1105,12 +2138,11 @@ body.is-case .nav-case.prev.dim {
   const cut = frame.querySelector('.cut');
   const badge = frame.querySelector('.badge');
   const scriptEl = frame.querySelector('.script');
-  const trans = frame.querySelector('.trans');
   const caseplate = frame.querySelector('.caseplate');
   const screen = frame.querySelector('.screen');
   const flash = screen.querySelector('.flash');
   const screenHit = frame.querySelector('.screen-hit');
-  const vids = [...screen.querySelectorAll('video.cv')];
+  const dashes = [...screen.querySelectorAll('.dash')];
 
   const tags = [...document.querySelectorAll('.ui .tag')];
   const t1 = document.querySelector('.t1');
@@ -1133,12 +2165,16 @@ body.is-case .nav-case.prev.dim {
   const mScript = document.querySelector('.m-script');
   const mBadgeWrap = document.querySelector('.m-badge');
 
+  const modalCv = document.getElementById('modal-cv');
+  const modalContact = document.getElementById('modal-contact');
+  let openModal = null;
+
   // Bind image sources before cloning badge so clone inherits exact URLs
   plate.src = ASSETS.plate;
   cut.src = ASSETS.cut;
   caseplate.src = ASSETS.casePlate;
   badge.querySelector('.badge-img').src = ASSETS.badge;
-  badge.querySelector('.ph').style.backgroundImage = `url("${ASSETS.cut}")`;
+  badge.querySelector('.ph').style.backgroundImage = `url("${ASSETS.avatar}")`;
 
   // Clone badge for mobile UI layer
   const mBadge = badge.cloneNode(true);
@@ -1152,55 +2188,24 @@ body.is-case .nav-case.prev.dim {
   let mode = 'hero';
   let idx = 0;
   let busy = false;
-  let transReady = false;
   let wheelLock = 0;
   let swayAnims = [];
-  const loadedVids = new Set();
 
-  // Video helpers
-  function ensureLoaded(i) {
-    if (loadedVids.has(i)) return;
-    loadedVids.add(i);
-    const v = vids[i];
-    v.src = CASES[i].video;
-    v.preload = 'auto';
-    v.load();
-  }
-
-  function playOnly(i) {
-    ensureLoaded(i);
-    vids.forEach((v, k) => {
-      if (k !== i) {
-        v.pause();
-      }
+  // Modal helpers
+  function setModal(el) {
+    [modalCv, modalContact].forEach(m => {
+      const active = m === el;
+      m.classList.toggle('open', active);
     });
-    const v = vids[i];
-    try { v.currentTime = 0; } catch {}
-    const p = v.play();
-    if (p && p.catch) p.catch(() => {});
+    openModal = el;
+    body.classList.toggle('modal-open', Boolean(el));
+    t3.classList.toggle('is-active', el === modalCv);
+    t4.classList.toggle('is-active', el === modalContact);
   }
 
-  function pauseAllVids() {
-    vids.forEach(v => v.pause());
+  function closeModals() {
+    if (openModal) setModal(null);
   }
-
-  // Fetch transition clip whole into Blob (single-keyframe Kling clip)
-  trans.addEventListener('loadeddata', () => {
-    transReady = true;
-  }, { once: true });
-
-  (async () => {
-    try {
-      const res = await fetch(ASSETS.trans);
-      if (!res.ok) throw new Error(res.status);
-      const blob = await res.blob();
-      trans.src = URL.createObjectURL(blob);
-      trans.load();
-    } catch {
-      trans.src = ASSETS.trans;
-      trans.load();
-    }
-  })();
 
   // Fill case copy
   function fillCase(i) {
@@ -1225,7 +2230,7 @@ body.is-case .nav-case.prev.dim {
     if (W <= 820) {
       if (m === 'hero') {
         const s = Math.min(W / 650, (0.62 * H) / 810);
-        return { s, x: W / 2 - 805 * s, y: H - 790 * s };
+        return { s, x: W / 2 - 727 * s, y: H - 790 * s };
       }
       const navH = 0.022 * H + 42 + 22;
       const ticketHeight = ticket.offsetHeight || 160;
@@ -1303,6 +2308,17 @@ body.is-case .nav-case.prev.dim {
     el.getAnimations().forEach(a => a.cancel());
   }
 
+  function animateDashBars(dashEl) {
+    if (RM) return;
+    dashEl.querySelectorAll('.dash-bar').forEach((bar, k) => {
+      cancelAnims(bar);
+      bar.animate(
+        [{ transform: 'scaleY(0.12)' }, { transform: 'scaleY(1)' }],
+        { duration: 680, delay: 140 + k * 65, easing: EASE, fill: 'both' }
+      );
+    });
+  }
+
   function startSway() {
     stopSway();
     if (RM || mode !== 'hero') return;
@@ -1326,7 +2342,7 @@ body.is-case .nav-case.prev.dim {
     const hit = b.querySelector('.hit');
     if (!hit) return;
     hit.addEventListener('pointerenter', () => {
-      if (RM || mode !== 'hero' || busy) return;
+      if (RM || mode !== 'hero' || busy || openModal) return;
       b.animate(
         [
           { transform: 'rotate(0deg)' },
@@ -1350,7 +2366,6 @@ body.is-case .nav-case.prev.dim {
       return;
     }
 
-    // 4 nav tags
     tags.forEach((el, i) => {
       const a = el.animate(
         [
@@ -1365,7 +2380,6 @@ body.is-case .nav-case.prev.dim {
       }).catch(() => {});
     });
 
-    // Wordmarks
     wms.forEach(el => {
       const a = el.animate(
         [
@@ -1380,7 +2394,6 @@ body.is-case .nav-case.prev.dim {
       }).catch(() => {});
     });
 
-    // Scripts
     scripts.forEach(el => {
       const a = el.animate(
         [
@@ -1395,7 +2408,6 @@ body.is-case .nav-case.prev.dim {
       }).catch(() => {});
     });
 
-    // Badges
     let badgeDoneCount = 0;
     badges.forEach(el => {
       const a = el.animate(
@@ -1417,7 +2429,6 @@ body.is-case .nav-case.prev.dim {
       }).catch(() => {});
     });
 
-    // Hint
     const ha = hint.animate(
       [{ opacity: 0 }, { opacity: 0.85 }],
       { duration: 600, delay: 1800, easing: EASE, fill: 'both' }
@@ -1572,93 +2583,70 @@ body.is-case .nav-case.prev.dim {
     return Promise.all(anims);
   }
 
-  // Hero -> Case dive
+  // Hero -> Laptop Dive (cinematic studio push-in to laptop)
   async function toCase() {
     if (busy || mode !== 'hero') return;
+    closeModals();
     busy = true;
     body.classList.add('busy');
 
-    // Ensure initial case text is measured and first case video starts preloading
     fillCase(0);
-    ensureLoaded(0);
-
     heroOut();
-    await wait(d(330));
+    await wait(d(300));
 
-    if (RM || !transReady) {
-      place('case');
-      plate.style.visibility = 'hidden';
-      cancelAnims(cut);
-      cut.style.opacity = '0';
-      cancelAnims(caseplate);
-      const cpAnim = caseplate.animate(
-        [{ opacity: 0 }, { opacity: 1 }],
-        { duration: d(500), easing: 'ease-out', fill: 'forwards' }
-      );
-      await cpAnim.finished.catch(() => {});
-      cpAnim.cancel();
-      caseplate.style.opacity = '1';
-      await arriveCase();
-      return;
-    }
-
-    trans.currentTime = 0;
-    trans.style.opacity = '1';
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (mode !== 'hero' || busy) {
-          plate.style.visibility = 'hidden';
-        }
-      });
-    });
-
-    cancelAnims(cut);
-    cut.animate(
-      [{ opacity: 1 }, { opacity: 0 }],
-      { duration: 260, easing: 'ease-out', fill: 'forwards' }
-    );
-
-    root.style.setProperty('--glide', '1.6s');
+    root.style.setProperty('--glide', '1.1s');
     frame.classList.add('glide');
     void frame.offsetWidth;
     place('case');
 
-    await new Promise(resolve => {
-      let done = false;
-      const finish = () => {
-        if (done) return;
-        done = true;
-        trans.removeEventListener('ended', finish);
-        resolve();
-      };
-      trans.addEventListener('ended', finish, { once: true });
+    cancelAnims(plate);
+    const platePush = plate.animate(
+      [
+        { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 },
+        { transform: 'scale(1.22)', filter: 'blur(10px)', opacity: 0 }
+      ],
+      { duration: d(860), easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }
+    );
 
-      trans.playbackRate = 1.8;
-      const playRes = trans.play();
-      if (playRes && playRes.catch) playRes.catch(finish);
+    cancelAnims(cut);
+    const cutPush = cut.animate(
+      [
+        { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 },
+        { transform: 'scale(1.22)', filter: 'blur(10px)', opacity: 0 }
+      ],
+      { duration: d(760), easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }
+    );
 
-      const tick = () => {
-        if (done) return;
-        const dur = (trans.duration && isFinite(trans.duration)) ? trans.duration : 5.04;
-        const p = dur > 0 ? trans.currentTime / dur : 0;
-        if (trans.ended || p >= 0.995) {
-          finish();
-          return;
-        }
-        trans.playbackRate = Math.max(1.2, 1.8 + 2.4 * Math.sin(Math.PI * Math.min(p * 1.08, 1)));
-        requestAnimationFrame(tick);
-      };
-
-      setTimeout(finish, 5500);
-      requestAnimationFrame(tick);
-    });
-
-    trans.pause();
     cancelAnims(caseplate);
+    const cpIn = caseplate.animate(
+      [
+        { transform: 'scale(0.86)', filter: 'blur(8px)', opacity: 0 },
+        { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 }
+      ],
+      { duration: d(1020), delay: d(120), easing: EASE, fill: 'both' }
+    );
+
+    await Promise.all([
+      platePush.finished.catch(() => {}),
+      cutPush.finished.catch(() => {}),
+      cpIn.finished.catch(() => {})
+    ]);
+
+    plate.style.visibility = 'hidden';
+    platePush.cancel();
+    plate.style.transform = '';
+    plate.style.filter = '';
+    plate.style.opacity = '';
+
+    cutPush.cancel();
+    cut.style.transform = '';
+    cut.style.filter = '';
+    cut.style.opacity = '0';
+
+    cpIn.cancel();
+    caseplate.style.transform = '';
     caseplate.style.filter = '';
     caseplate.style.opacity = '1';
-    trans.style.opacity = '0';
 
     await arriveCase();
   }
@@ -1669,7 +2657,6 @@ body.is-case .nav-case.prev.dim {
     body.classList.add('is-case');
 
     plate.style.visibility = 'hidden';
-    cancelAnims(cut);
     cut.style.opacity = '0';
 
     cancelAnims(screen);
@@ -1685,24 +2672,23 @@ body.is-case .nav-case.prev.dim {
       { duration: d(600), easing: 'ease-out' }
     );
 
-    vids.forEach((v, k) => {
-      cancelAnims(v);
-      v.style.opacity = k === 0 ? '' : '0';
+    dashes.forEach((el, k) => {
+      cancelAnims(el);
+      el.style.opacity = k === 0 ? '' : '0';
     });
 
-    vids[0].animate(
+    dashes[0].animate(
       [
-        { opacity: 0, transform: 'scale(1.06)' },
+        { opacity: 0, transform: 'scale(1.05)' },
         { opacity: 1, transform: 'scale(1)' }
       ],
-      { duration: d(700), easing: EASE, fill: 'forwards' }
+      { duration: d(650), easing: EASE, fill: 'forwards' }
     );
+    animateDashBars(dashes[0]);
 
-    playOnly(0);
     caseIn(0, true);
-    ensureLoaded(1);
 
-    await wait(d(700));
+    await wait(d(650));
     busy = false;
     body.classList.remove('busy');
     frame.classList.remove('glide');
@@ -1717,19 +2703,18 @@ body.is-case .nav-case.prev.dim {
     const oldIdx = idx;
     idx = n;
 
-    const oldVid = vids[oldIdx];
-    const newVid = vids[n];
+    const oldDash = dashes[oldIdx];
+    const newDash = dashes[n];
 
-    const fadeOld = oldVid.animate(
+    const fadeOld = oldDash.animate(
       [{ opacity: 1 }, { opacity: 0 }],
       { duration: d(350), easing: 'ease-out', fill: 'forwards' }
     ).finished.catch(() => {});
 
     await Promise.all([caseOut(), fadeOld]);
 
-    oldVid.pause();
-    cancelAnims(oldVid);
-    oldVid.style.opacity = '0';
+    cancelAnims(oldDash);
+    oldDash.style.opacity = '0';
 
     cancelAnims(flash);
     flash.animate(
@@ -1741,18 +2726,17 @@ body.is-case .nav-case.prev.dim {
       { duration: d(420), easing: 'ease-out' }
     );
 
-    cancelAnims(newVid);
-    newVid.animate(
+    cancelAnims(newDash);
+    newDash.animate(
       [
         { opacity: 0, transform: 'scale(1.04)' },
         { opacity: 1, transform: 'scale(1)' }
       ],
       { duration: d(500), easing: EASE, fill: 'forwards' }
     );
+    animateDashBars(newDash);
 
-    playOnly(n);
     caseIn(n, false);
-    ensureLoaded((n + 1) % CASES.length);
 
     await wait(d(520));
     busy = false;
@@ -1762,11 +2746,11 @@ body.is-case .nav-case.prev.dim {
   // Case -> Hero return
   async function toHero() {
     if (busy || mode !== 'case') return;
+    closeModals();
     busy = true;
     body.classList.add('busy');
 
     caseOut();
-    pauseAllVids();
 
     cancelAnims(screen);
     const screenOut = screen.animate(
@@ -1837,7 +2821,7 @@ body.is-case .nav-case.prev.dim {
 
   // Navigation dispatch
   function goNext() {
-    if (busy) return;
+    if (busy || openModal) return;
     if (mode === 'hero') {
       toCase();
     } else {
@@ -1846,7 +2830,7 @@ body.is-case .nav-case.prev.dim {
   }
 
   function goPrev() {
-    if (busy || mode !== 'case') return;
+    if (busy || openModal || mode !== 'case') return;
     if (idx === 0) {
       toHero();
     } else {
@@ -1856,6 +2840,7 @@ body.is-case .nav-case.prev.dim {
 
   // Events
   window.addEventListener('wheel', e => {
+    if (openModal) return;
     e.preventDefault();
     if (Math.abs(e.deltaY) < 18) return;
     const now = performance.now();
@@ -1867,18 +2852,19 @@ body.is-case .nav-case.prev.dim {
 
   let touchX = 0, touchY = 0, touching = false;
   window.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) return;
+    if (openModal || e.touches.length !== 1) return;
     touching = true;
     touchX = e.touches[0].clientX;
     touchY = e.touches[0].clientY;
   }, { passive: true });
 
   window.addEventListener('touchmove', e => {
+    if (openModal) return;
     e.preventDefault();
   }, { passive: false });
 
   window.addEventListener('touchend', e => {
-    if (!touching) return;
+    if (openModal || !touching) return;
     touching = false;
     const t = e.changedTouches[0];
     if (!t) return;
@@ -1902,6 +2888,12 @@ body.is-case .nav-case.prev.dim {
   }, { passive: true });
 
   window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && openModal) {
+      e.preventDefault();
+      closeModals();
+      return;
+    }
+    if (openModal) return;
     const k = e.key;
     if (k === 'ArrowDown' || k === 'PageDown' || k === ' ' || e.code === 'Space') {
       e.preventDefault();
@@ -1916,16 +2908,21 @@ body.is-case .nav-case.prev.dim {
   });
 
   t1.addEventListener('click', () => {
+    closeModals();
     if (mode === 'case') toHero();
   });
   t2.addEventListener('click', () => {
+    closeModals();
     if (mode === 'hero') toCase();
   });
-  t3.addEventListener('click', e => e.preventDefault());
-  t4.addEventListener('click', e => e.preventDefault());
+  t3.addEventListener('click', () => setModal(openModal === modalCv ? null : modalCv));
+  t4.addEventListener('click', () => setModal(openModal === modalContact ? null : modalContact));
+
   logo.addEventListener('click', () => {
+    closeModals();
     if (mode === 'case') toHero();
   });
+
   screenHit.addEventListener('click', () => {
     if (mode === 'case') goNext();
   });
@@ -1935,8 +2932,37 @@ body.is-case .nav-case.prev.dim {
       goNext();
     }
   });
+
   prevBtn.addEventListener('click', goPrev);
   nextBtn.addEventListener('click', goNext);
+
+  // Modal close / internal navigation / copy buttons
+  [modalCv, modalContact].forEach(m => {
+    m.addEventListener('click', e => {
+      if (e.target === m || e.target.closest('[data-close]')) closeModals();
+    });
+  });
+
+  document.getElementById('cv-to-campaigns').addEventListener('click', () => {
+    closeModals();
+    if (mode === 'hero') toCase();
+  });
+
+  document.getElementById('cv-to-contact').addEventListener('click', () => {
+    setModal(modalContact);
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const val = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(val);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      } catch {}
+    });
+  });
 
   window.addEventListener('resize', () => {
     frame.classList.remove('glide');
