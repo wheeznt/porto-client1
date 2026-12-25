@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 826 256" width="826" height="256" role="img" aria-labelledby="title">
+  <title id="title">ADITYA — AD Monogram lockup</title>
+  <g id="symbol" fill="#111111" transform="translate(16 32) scale(0.75)">
+    <path fill-rule="evenodd" d="M100 44 H156 A84 84 0 0 1 156 212 H122 V188 H66 L54 212 H16 Z M122 80 L82 160 H122 Z M156 78 A50 50 0 0 1 156 178 Z"/>
+  </g>
+  <g id="wordmark" fill="#111111">
+    <path fill-rule="evenodd" d="M290 74 H314 L350 182 H326 L318 158 H286 L278 182 H254 Z M290 140 H314 L302 104 Z"/>
+    <path fill-rule="evenodd" d="M368 74 H402 A54 54 0 0 1 402 182 H368 Z M390 94 V162 H402 A34 34 0 0 0 402 94 Z"/>
+    <rect x="474" y="74" width="22" height="108"/>
+    <path d="M512 74 H594 V94 H564 V182 H542 V94 H512 Z"/>
+    <path d="M606 74 H628 L648 114 L668 74 H690 L659 136 V182 H637 V136 Z"/>
+    <path fill-rule="evenodd" d="M734 74 H758 L794 182 H770 L762 158 H730 L722 182 H698 Z M734 140 H758 L746 104 Z"/>
+  </g>
+</svg>

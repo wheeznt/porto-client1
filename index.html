@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Achmad Aditya — Digital Marketing &amp; Paid Ads Portfolio</title>
+<meta name="description" content="Achmad Aditya Ashadul Ushud — Digital Marketing Specialist focused on Meta, Google, TikTok GMV Max, and Shopee Ads, e-commerce growth, and conversion funnels.">
+<meta property="og:title" content="Achmad Aditya — Digital Marketing &amp; Paid Ads Portfolio">
+<meta property="og:description" content="Paid Ads (Meta, Google, TikTok, Shopee) &amp; E-commerce Growth · 10.79× Shopee ROAS · +131% TikTok ROI Lift.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/aditya-plate.webp">
+<link rel="icon" href="assets/brand/exports/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="assets/brand/exports/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/exports/apple-touch-icon.png">
+<link rel="manifest" href="assets/brand/exports/site.webmanifest">
+<meta name="theme-color" content="#0B2F20">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 @font-face {
@@ -244,9 +254,19 @@ html, body {
 .badge .card .yr {
   position: absolute;
   right: 16px;
-  top: 60px;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
   font-size: 11px;
   font-weight: 700;
+}
+
+.badge .card .yr svg {
+  width: 24px;
+  height: 24px;
+  display: block;
 }
 
 .badge .card .role {
@@ -689,20 +709,29 @@ body.modal-open .screen-hit {
 .logo {
   position: absolute;
   left: 50%;
-  top: calc(14 * var(--n));
+  top: calc(11 * var(--n));
   transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(9 * var(--n));
   background: none;
   border: 0;
   padding: 0;
   color: #fff;
   font-family: 'Inter Tight', sans-serif;
-  font-weight: 600;
-  font-size: calc(19 * var(--n));
+  font-weight: 700;
+  font-size: calc(18 * var(--n));
   letter-spacing: 0.14em;
   opacity: 0;
   pointer-events: none;
   cursor: pointer;
   transition: opacity .4s ease;
+}
+
+.logo svg {
+  width: calc(26 * var(--n));
+  height: calc(26 * var(--n));
+  display: block;
 }
 
 body.is-case .logo {
@@ -1661,7 +1690,10 @@ body.is-case .nav-case.prev.dim {
       <img class="badge-img" alt="Achmad Aditya ID lanyard badge" decoding="async">
       <div class="card">
         <h4>MARKETER<br>CARD</h4>
-        <div class="yr">2026</div>
+        <div class="yr">
+          <svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#141615" fill-rule="evenodd" d="M100 44 H156 A84 84 0 0 1 156 212 H122 V180 H70 L54 212 H16 Z M122 76 L84 152 H122 Z M156 78 A50 50 0 0 1 156 178 Z"/></svg>
+          <span>2026</span>
+        </div>
         <div class="role">PAID ADS // E-COMMERCE GROWTH</div>
         <div class="ph" aria-hidden="true"></div>
         <div class="row"><span>NAME</span><b>ACHMAD ADITYA</b></div>
@@ -1843,7 +1875,10 @@ body.is-case .nav-case.prev.dim {
   <button class="tag t3 pre" type="button">cv &amp; skills</button>
   <button class="tag t4 pre" type="button">discuss a project</button>
 
-  <button class="logo" type="button" aria-label="Back to hero">ADITYA</button>
+  <button class="logo" type="button" aria-label="Back to hero">
+    <svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#FFFFFF" fill-rule="evenodd" d="M101 44 H156 A84 84 0 0 1 156 212 H124 V180 H69 L53 212 H17 Z M124 72 L83 154 H124 Z M156 75 A53 53 0 0 1 156 181 Z"/></svg>
+    <span>ADITYA</span>
+  </button>
 
   <svg class="m-wm m-only pre" viewBox="0 0 1440 240" aria-hidden="true">
     <defs>

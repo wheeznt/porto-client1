@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ADITYA — Four-Channel Focus symbol</title>
+  <g id="symbol" fill="#111111">
+    <path d="M24 40 H108 V92 L76 124 H24 Z"/>
+    <path d="M24 148 H76 L108 180 V232 H24 Z"/>
+    <path d="M164 148 H216 V232 H132 V180 Z"/>
+    <path d="M148 24 H232 V108 H180 L148 76 Z"/>
+  </g>
+</svg>

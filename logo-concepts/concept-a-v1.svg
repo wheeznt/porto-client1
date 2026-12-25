@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ADITYA — Target A symbol</title>
+  <g id="symbol" fill="#111111">
+    <path d="M108 32 H148 L240 216 H196 L128 80 L60 216 H16 Z"/>
+    <circle cx="128" cy="182" r="24"/>
+  </g>
+</svg>

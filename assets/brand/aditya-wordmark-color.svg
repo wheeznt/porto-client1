@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 564 160" width="564" height="160" role="img" aria-labelledby="title">
+  <title id="title">ADITYA wordmark</title>
+  <g id="wordmark" fill="#11402C">
+    <path fill-rule="evenodd" d="M54 26 H78 L114 134 H90 L82 110 H50 L42 134 H18 Z M54 92 H78 L66 56 Z"/>
+    <path fill-rule="evenodd" d="M132 26 H166 A54 54 0 0 1 166 134 H132 Z M154 46 V114 H166 A34 34 0 0 0 166 46 Z"/>
+    <rect x="238" y="26" width="22" height="108"/>
+    <path d="M276 26 H358 V46 H328 V134 H306 V46 H276 Z"/>
+    <path d="M368 26 H390 L410 66 L430 26 H452 L421 88 V134 H399 V88 Z"/>
+    <path fill-rule="evenodd" d="M486 26 H510 L546 134 H522 L514 110 H482 L474 134 H450 Z M486 92 H510 L498 56 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+{
+  "brand": "ADITYA",
+  "tagline": "Paid Ads & E-commerce Growth",
+  "brief": "Personal brand identity for Achmad Aditya Ashadul Ushud — Digital Marketing Specialist focused on Meta, Google, TikTok GMV Max, and Shopee Ads, backed by a Master's in Computer Science and 20+ years in IT and education.",
+  "adjectives": [
+    "sharp",
+    "analytical",
+    "growth-driven",
+    "grounded",
+    "architectural"
+  ],
+  "criteria": "Distinct from blue marketing clichés, unmistakable at 16 px favicon size, works in one colour on light and dark emerald surfaces, and pairs cleanly with the editorial portfolio.",
+  "industry": "services",
+  "mockups": [
+    "website",
+    "favicon-tab",
+    "business-card",
+    "badge",
+    "social",
+    "app-icon"
+  ],
+  "nav": [
+    "Home",
+    "Campaigns",
+    "CV & Skills"
+  ],
+  "brand_color": "#11402C",
+  "greyscale": false,
+  "designer": "Identity Kit",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "AD Monogram (Approved)",
+      "symbol": "aditya-symbol-color.svg",
+      "symbol_on_tile": "aditya-symbol-reversed.svg",
+      "tile_color": "#0B2F20",
+      "lockup": "aditya-horizontal-color.svg",
+      "lockup_on_dark": "aditya-horizontal-white.svg",
+      "idea": "A single-path interlocking A + D ligature uniting Achmad Aditya's name with his core craft: Paid Ads.",
+      "rationale": [
+        "Dual-meaning monogram (Aditya + ADs) built from one continuous geometric path",
+        "Exact 1:2 A-slope and pure circular D-bowl (R=84 / r=50) with uniform 34-unit strokes",
+        "Dedicated small-size cut (16 px favicon) and optically thinned white reversed master",
+        "Deep studio emerald (#11402C) departs cleanly from blue-dominated marketing logos"
+      ]
+    }
+  ],
+  "recommendation": "AD Monogram — approved direction. Ready for web deployment, client decks, social avatars, and business stationery.",
+  "next_steps": [
+    "Favicon and PWA icons wired into index.html",
+    "Apply horizontal lockup across campaign decks and stakeholder reports",
+    "Use dark-emerald app-icon tile for LinkedIn, WhatsApp Business, and ad accounts"
+  ]
+}
