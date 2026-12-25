@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Achmad Aditya — Digital Marketing &amp; Paid Ads Specialist</title>
-<meta name="description" content="Achmad Aditya Ashadul Ushud — Digital Marketing Specialist focused on Meta, Google, TikTok GMV Max, and Shopee Ads, e-commerce growth, and conversion funnels.">
+<title>Achmad Aditya — Digital Marketing, Graphic &amp; Web Design</title>
+<meta name="description" content="Achmad Aditya Ashadul Ushud — Digital Marketing (Meta, Google, TikTok, Shopee Ads), Graphic Design, and Web Design portfolio.">
 <link rel="canonical" href="https://achmad-aditya.vercel.app/">
-<meta property="og:title" content="Achmad Aditya — Digital Marketing &amp; Paid Ads Specialist">
-<meta property="og:description" content="Paid Ads Specialist (Meta, Google, TikTok, Shopee) &amp; E-commerce Growth · 10.79× Shopee ROAS · +131% TikTok ROI Lift.">
+<meta property="og:title" content="Achmad Aditya — Digital Marketing, Graphic &amp; Web Design">
+<meta property="og:description" content="Digital Marketing (Paid Ads &amp; E-commerce Growth), Graphic Design, and Web Design portfolio by Achmad Aditya Ashadul Ushud.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://achmad-aditya.vercel.app/">
-<meta property="og:image" content="https://achmad-aditya.vercel.app/assets/og-image.jpg?v=2">
+<meta property="og:image" content="https://achmad-aditya.vercel.app/assets/og-image.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Achmad Aditya — Digital Marketing &amp; Paid Ads Specialist">
+<meta property="og:image:alt" content="Achmad Aditya — Digital Marketing, Graphic &amp; Web Design">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Achmad Aditya — Digital Marketing &amp; Paid Ads Specialist">
-<meta name="twitter:description" content="Paid Ads Specialist (Meta, Google, TikTok, Shopee) &amp; E-commerce Growth · 10.79× Shopee ROAS · +131% TikTok ROI Lift.">
-<meta name="twitter:image" content="https://achmad-aditya.vercel.app/assets/og-image.jpg?v=2">
+<meta name="twitter:title" content="Achmad Aditya — Digital Marketing, Graphic &amp; Web Design">
+<meta name="twitter:description" content="Digital Marketing (Paid Ads &amp; E-commerce Growth), Graphic Design, and Web Design portfolio by Achmad Aditya Ashadul Ushud.">
+<meta name="twitter:image" content="https://achmad-aditya.vercel.app/assets/og-image.jpg?v=3">
 <link rel="icon" href="assets/brand/exports/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" href="assets/brand/exports/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/exports/apple-touch-icon.png">
@@ -627,6 +627,261 @@ body.modal-open .badge .hit {
 .dash-foot b {
   color: rgba(255, 255, 255, .86);
   font-weight: 700;
+}
+
+/* Graphic Design Gallery inside .screen */
+.gd-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+  margin: 14px 0 12px;
+  min-height: 0;
+}
+
+.gd-grid.gd-wide {
+  grid-template-columns: 0.78fr 1.22fr;
+}
+
+.gd-grid.gd-three {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.gd-item {
+  height: 100%;
+  max-height: 452px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.gd-img-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .35);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.gd-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.gd-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .8);
+  padding: 0 4px;
+}
+
+.gd-cap span {
+  color: var(--accent, #7ce8b4);
+  font-weight: 600;
+}
+
+/* Web Design Live Browser Showcase inside .screen */
+.web-stage {
+  flex: 1;
+  margin: 12px 0 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .38);
+}
+
+.web-bar {
+  height: 30px;
+  background: #141c18;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.web-url {
+  flex: 1;
+  height: 19px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  color: rgba(255, 255, 255, .72);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.web-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+
+.web-scroll {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.dash.is-active .web-scroll {
+  animation: webPan 14s ease-in-out infinite alternate;
+}
+
+@keyframes webPan {
+  0%, 10% { transform: translate3d(0, 0, 0); }
+  90%, 100% { transform: translate3d(0, calc(-100% + 422px), 0); }
+}
+
+/* 3-Category Switcher Pill Bar */
+.cat-bar {
+  position: absolute;
+  left: 50%;
+  top: calc(48 * var(--n));
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4 * var(--n));
+  padding: calc(4 * var(--n));
+  border-radius: 999px;
+  background: rgba(8, 32, 22, .62);
+  border: 1px solid rgba(255, 255, 255, .18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+  white-space: nowrap;
+}
+
+body.is-case .cat-bar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.modal-open .cat-bar {
+  pointer-events: none;
+}
+
+.cat-btn {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, .78);
+  font-family: 'Inter Tight', sans-serif;
+  font-size: calc(13 * var(--n));
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: calc(7 * var(--n)) calc(15 * var(--n));
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.cat-btn:hover {
+  color: #fff;
+}
+
+.cat-btn.active {
+  background: #fff;
+  color: var(--green-800);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+}
+
+.desc .drive-link {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(5 * var(--n));
+  margin-top: calc(14 * var(--n));
+  font-size: calc(12 * var(--n));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mint);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(207, 238, 224, .45);
+  padding-bottom: 2px;
+  pointer-events: auto;
+  transition: opacity .2s ease;
+}
+
+.desc .drive-link:hover {
+  opacity: 0.8;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.pillar-card {
+  background: #fff;
+  border: 1px solid #d9e6df;
+  border-top: 3px solid var(--green-800);
+  border-radius: 4px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pillar-card strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--green-800);
+}
+
+.pillar-card p {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #2c3a33;
+}
+
+.pillar-go {
+  align-self: flex-start;
+  border: 0;
+  background: #e7f4ed;
+  color: var(--green-800);
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+
+.pillar-go:hover {
+  background: var(--mint);
 }
 
 .screen-hit {
@@ -1531,14 +1786,25 @@ body.is-case .nav-case.prev.dim {
     translate: calc(-288px + 13.5vw) 0;
   }
 
+  .cat-bar {
+    top: 50px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .cat-btn {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
   .ticket {
     left: 50%;
     right: auto;
-    top: 62px;
+    top: 94px;
     width: min(86vw, 360px);
     height: auto;
     translate: -50% 0;
-    padding: 22px 26px 16px 36px;
+    padding: 20px 26px 14px 36px;
     border-radius: 3px;
     box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
   }
@@ -1570,10 +1836,14 @@ body.is-case .nav-case.prev.dim {
   .desc {
     left: 50%;
     right: auto;
-    top: calc(62px + var(--th) + 18px);
+    top: calc(94px + var(--th) + 14px);
     width: min(86vw, 360px);
     transform: translateX(-50%);
     text-align: center;
+  }
+
+  .desc .drive-link {
+    display: none;
   }
 
   .desc .k {
@@ -1658,7 +1928,8 @@ body.is-case .nav-case.prev.dim {
   }
 
   .skill-grid,
-  .two-col {
+  .two-col,
+  .pillar-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1694,22 +1965,22 @@ body.is-case .nav-case.prev.dim {
     <div class="badge pre">
       <img class="badge-img" alt="Achmad Aditya ID lanyard badge" decoding="async">
       <div class="card">
-        <h4>MARKETER<br>CARD</h4>
+        <h4>CREATIVE<br>CARD</h4>
         <div class="yr">
           <svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#141615" fill-rule="evenodd" d="M100 44 H156 A84 84 0 0 1 156 212 H122 V180 H70 L54 212 H16 Z M122 76 L84 152 H122 Z M156 78 A50 50 0 0 1 156 178 Z"/></svg>
           <span>2026</span>
         </div>
-        <div class="role">PAID ADS // E-COMMERCE GROWTH</div>
+        <div class="role">DIGITAL MARKETING // GRAPHIC &amp; WEB</div>
         <div class="ph" aria-hidden="true"></div>
         <div class="row"><span>NAME</span><b>ACHMAD ADITYA</b></div>
-        <div class="row"><span>FOCUS</span><b>META · GOOGLE · TIKTOK</b></div>
+        <div class="row"><span>FOCUS</span><b>ADS · GRAPHIC · WEB</b></div>
         <div class="row"><span>BASE</span><b>BANTEN, INDONESIA</b></div>
         <div class="row"><span>WA</span><b>+62 878 7767 8599</b></div>
       </div>
       <div class="hit" aria-hidden="true"></div>
     </div>
 
-    <div class="script pre">digital-marketing</div>
+    <div class="script pre">design &amp; marketing</div>
 
     <img class="caseplate" alt="Silver laptop centred on a deep green studio backdrop" decoding="async">
 
@@ -1867,6 +2138,170 @@ body.is-case .nav-case.prev.dim {
         </div>
       </div>
 
+      <!-- Case 5 (Graphic Design 1): Athletic Ad Campaigns -->
+      <div class="dash" style="--accent:#ff6b57;--accent-soft:rgba(255,107,87,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">Graphic Design · Athletic Ad Campaigns</div>
+          <div class="dash-period">Commercial Visuals</div>
+        </div>
+        <div class="gd-grid">
+          <div class="gd-item">
+            <div class="gd-img-wrap"><img src="assets/portfolio/gd-asics.webp" alt="Asics Urban Running campaign design" loading="lazy" decoding="async"></div>
+            <div class="gd-cap">Asics Urban Running <span>Sports Editorial</span></div>
+          </div>
+          <div class="gd-item">
+            <div class="gd-img-wrap"><img src="assets/portfolio/gd-ortuseight.webp" alt="Ortuseight Dynamic Sports campaign design" loading="lazy" decoding="async"></div>
+            <div class="gd-cap">Ortuseight bflash <span>Product Ad</span></div>
+          </div>
+        </div>
+        <div class="dash-foot">
+          <span>Category: <b>Graphic Design · Paid &amp; Social Creatives</b></span>
+          <span>Tools: <b>Photoshop · Canva · Art Direction</b></span>
+        </div>
+      </div>
+
+      <!-- Case 6 (Graphic Design 2): Luxury Beauty & Fashion -->
+      <div class="dash" style="--accent:#f0c692;--accent-soft:rgba(240,198,146,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">Graphic Design · Luxury Beauty &amp; Fashion</div>
+          <div class="dash-period">Editorial Direction</div>
+        </div>
+        <div class="gd-grid gd-wide">
+          <div class="gd-item">
+            <div class="gd-img-wrap"><img src="assets/portfolio/gd-wardah.webp" alt="Wardah Luxury Clinical Beauty campaign" loading="lazy" decoding="async"></div>
+            <div class="gd-cap">Wardah Collagen <span>Beauty</span></div>
+          </div>
+          <div class="gd-item">
+            <div class="gd-img-wrap"><img src="assets/portfolio/gd-apra.webp" alt="Apfra Modern Luxury Editorial campaign" loading="lazy" decoding="async"></div>
+            <div class="gd-cap">Apfra Shoulder Bag <span>Luxury Editorial</span></div>
+          </div>
+        </div>
+        <div class="dash-foot">
+          <span>Category: <b>Graphic Design · Beauty &amp; Lifestyle</b></span>
+          <span>Focus: <b>Product Highlight · Clean Hierarchy</b></span>
+        </div>
+      </div>
+
+      <!-- Case 7 (Graphic Design 3): Heritage Print Campaigns -->
+      <div class="dash" style="--accent:#e8c468;--accent-soft:rgba(232,196,104,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">Graphic Design · Heritage Print Ads</div>
+          <div class="dash-period">Brand Storytelling</div>
+        </div>
+        <div class="gd-grid">
+          <div class="gd-item">
+            <div class="gd-img-wrap"><img src="assets/portfolio/gd-bulova.webp" alt="Bulova Timeless Equity print ad" loading="lazy" decoding="async"></div>
+            <div class="gd-cap">Bulova Accutron <span>Print Editorial</span></div>
+          </div>
+          <div class="gd-item">
+            <div class="gd-img-wrap"><img src="assets/portfolio/gd-lee.webp" alt="Lee Son of Denim editorial visual" loading="lazy" decoding="async"></div>
+            <div class="gd-cap">Lee Son of Denim <span>Lifestyle Ad</span></div>
+          </div>
+        </div>
+        <div class="dash-foot">
+          <span>Category: <b>Graphic Design · Brand &amp; Print</b></span>
+          <span>Focus: <b>Headline Typography · Visual Equity</b></span>
+        </div>
+      </div>
+
+      <!-- Case 8 (Graphic Design 4): Print, Packaging & Event Collateral -->
+      <div class="dash" style="--accent:#7ce8b4;--accent-soft:rgba(124,232,180,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">Graphic Design · Print &amp; Client Collateral</div>
+          <div class="dash-period">Real Client Works</div>
+        </div>
+        <div class="gd-grid gd-three">
+          <div class="gd-item">
+            <div class="gd-img-wrap"><img src="assets/portfolio/gd-brosur.webp" alt="Product menu brochure design" loading="lazy" decoding="async"></div>
+            <div class="gd-cap">Menu Brochure <span>Print</span></div>
+          </div>
+          <div class="gd-item">
+            <div class="gd-img-wrap"><img src="assets/portfolio/gd-flyer.webp" alt="Manasik Akbar event flyer design" loading="lazy" decoding="async"></div>
+            <div class="gd-cap">Manasik Event <span>Flyer</span></div>
+          </div>
+          <div class="gd-item">
+            <div class="gd-img-wrap"><img src="assets/portfolio/gd-luggage.webp" alt="MQ Travel luggage tag merchandise design" loading="lazy" decoding="async"></div>
+            <div class="gd-cap">MQ Travel <span>Merch</span></div>
+          </div>
+        </div>
+        <div class="dash-foot">
+          <span>Category: <b>Graphic Design · Commercial Collateral</b></span>
+          <span>Scope: <b>Brochures · Event Flyers · Merch</b></span>
+        </div>
+      </div>
+
+      <!-- Case 9 (Web Design 1): Hassana Boga Sejahtera -->
+      <div class="dash" style="--accent:#7ce8b4;--accent-soft:rgba(124,232,180,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">Web Design · Corporate &amp; Investor Portal</div>
+          <div class="dash-period">WordPress / CMS</div>
+        </div>
+        <div class="web-stage">
+          <div class="web-bar"><div class="web-url">https://hassana.co.id</div></div>
+          <div class="web-viewport"><img class="web-scroll" src="assets/portfolio/web-hassana.webp" alt="PT Hassana Boga Sejahtera corporate website" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="dash-foot">
+          <span>Client: <b>PT Hassana Boga Sejahtera (HBS Food)</b></span>
+          <span>Role: <b>Web Design · CMS &amp; Content Structure</b></span>
+        </div>
+      </div>
+
+      <!-- Case 10 (Web Design 2): Nayz Official -->
+      <div class="dash" style="--accent:#9ae66e;--accent-soft:rgba(154,230,110,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">Web Design · Brand &amp; Product Catalog</div>
+          <div class="dash-period">Consumer F&amp;B</div>
+        </div>
+        <div class="web-stage">
+          <div class="web-bar"><div class="web-url">https://nayz.co.id</div></div>
+          <div class="web-viewport"><img class="web-scroll" src="assets/portfolio/web-nayz.webp" alt="Nayz Official organic MPASI brand website" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="dash-foot">
+          <span>Client: <b>Nayz Official · Organic MPASI Brand</b></span>
+          <span>Focus: <b>Product Discovery · Brand Credibility</b></span>
+        </div>
+      </div>
+
+      <!-- Case 11 (Web Design 3): Nayz Spot Go -->
+      <div class="dash" style="--accent:#52e3c2;--accent-soft:rgba(82,227,194,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">Web Design · Partnership Landing Page</div>
+          <div class="dash-period">Conversion Funnel</div>
+        </div>
+        <div class="web-stage">
+          <div class="web-bar"><div class="web-url">https://nayzspot.com</div></div>
+          <div class="web-viewport"><img class="web-scroll" src="assets/portfolio/web-nayzspot.webp" alt="Nayz Spot Go partnership landing page" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="dash-foot">
+          <span>Client: <b>Nayz Spot Go · Micro-Business Franchise</b></span>
+          <span>Focus: <b>Lead Capture · Profit Simulation UX</b></span>
+        </div>
+      </div>
+
+      <!-- Case 12 (Web Design 4): Raisha Collection -->
+      <div class="dash" style="--accent:#ff7da3;--accent-soft:rgba(255,125,163,.22)">
+        <div class="dash-top">
+          <div class="dash-dots"><i></i><i></i><i></i></div>
+          <div class="dash-pill">Web Design · B2B Wholesale Storefront</div>
+          <div class="dash-period">E-Commerce</div>
+        </div>
+        <div class="web-stage">
+          <div class="web-bar"><div class="web-url">https://raishacollection.com</div></div>
+          <div class="web-viewport"><img class="web-scroll" src="assets/portfolio/web-raisha.webp" alt="Raisha Collection wholesale storefront website" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="dash-foot">
+          <span>Client: <b>Raisha Collection · Pusat Grosir</b></span>
+          <span>Focus: <b>Reseller Onboarding · Fast Inquiry CTA</b></span>
+        </div>
+      </div>
+
       <div class="flash"></div>
     </div>
 
@@ -1876,7 +2311,7 @@ body.is-case .nav-case.prev.dim {
 
 <div class="ui">
   <button class="tag t1 pre" type="button">home</button>
-  <button class="tag t2 pre" type="button">campaigns</button>
+  <button class="tag t2 pre" type="button">portfolio</button>
   <button class="tag t3 pre" type="button">cv &amp; skills</button>
   <button class="tag t4 pre" type="button">discuss a project</button>
 
@@ -1884,6 +2319,12 @@ body.is-case .nav-case.prev.dim {
     <svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#FFFFFF" fill-rule="evenodd" d="M101 44 H156 A84 84 0 0 1 156 212 H124 V180 H69 L53 212 H17 Z M124 72 L83 154 H124 Z M156 75 A53 53 0 0 1 156 181 Z"/></svg>
     <span>ADITYA</span>
   </button>
+
+  <nav class="cat-bar" aria-label="Portfolio categories">
+    <button class="cat-btn active" type="button" data-cat="dm">Digital Marketing</button>
+    <button class="cat-btn" type="button" data-cat="gd">Graphic Design</button>
+    <button class="cat-btn" type="button" data-cat="web">Web Design</button>
+  </nav>
 
   <svg class="m-wm m-only pre" viewBox="0 0 1440 240" aria-hidden="true">
     <defs>
@@ -1896,7 +2337,7 @@ body.is-case .nav-case.prev.dim {
     <text x="10" y="210" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#mwmg)">ADITYA</text>
   </svg>
 
-  <div class="m-script m-only pre" aria-hidden="true">digital-marketing</div>
+  <div class="m-script m-only pre" aria-hidden="true">design &amp; marketing</div>
   <div class="m-badge m-only" aria-hidden="true"></div>
 
   <aside class="ticket" aria-live="polite">
@@ -1916,6 +2357,7 @@ body.is-case .nav-case.prev.dim {
     <div class="k"></div>
     <p></p>
     <div class="num"></div>
+    <a class="drive-link" href="https://drive.google.com/drive/folders/1RqkrUulfvmYnjmwIfHn-t-osy_R_j3SD" target="_blank" rel="noopener noreferrer">Full Drive archive &#8599;</a>
   </section>
 
   <button class="nav-case prev" type="button" aria-label="Previous campaign">
@@ -1934,7 +2376,7 @@ body.is-case .nav-case.prev.dim {
 
   <div class="hint pre" aria-hidden="true">
     <span class="line"></span>
-    <span>scroll into the results</span>
+    <span>scroll into the portfolio</span>
   </div>
 </div>
 
@@ -1945,7 +2387,7 @@ body.is-case .nav-case.prev.dim {
       <div>
         <div class="sheet-eyebrow">Curriculum Vitae · Banten, Indonesia</div>
         <h2 class="sheet-title" id="cv-title">ACHMAD ADITYA ASHADUL USHUD</h2>
-        <div class="sheet-sub">Digital Marketing Specialist · Paid Ads (Meta, Google, TikTok, Shopee) · E-commerce Growth</div>
+        <div class="sheet-sub">Digital Marketing (Paid Ads &amp; Growth) · Graphic Design · Web Design</div>
       </div>
       <button class="sheet-close" type="button" data-close aria-label="Close CV">&times;</button>
     </div>
@@ -1960,6 +2402,33 @@ body.is-case .nav-case.prev.dim {
       <div class="cv-sec">
         <h3>Professional Summary</h3>
         <p class="cv-summary">Digital marketer with 3 years of hands-on paid advertising and marketplace growth experience across Meta, Google, TikTok and Shopee Ads, backed by a Master’s in Computer Science and over 20 years in IT and education. Completed an Expert-level digital marketing certification program in 2026 (SEO, copywriting, landing pages, social media and Meta Ads). Combines data-driven optimization with team leadership, creative production (Canva, CapCut) and technical depth (WordPress, WooCommerce).</p>
+      </div>
+
+      <div class="cv-sec">
+        <h3>Portfolio Disciplines (3 Categories)</h3>
+        <div class="pillar-grid">
+          <div class="pillar-card">
+            <div>
+              <strong>Digital Marketing</strong>
+              <p>Paid advertising &amp; marketplace growth across Meta, Google, TikTok GMV Max, and Shopee Ads — combining conversion funnels with measurable ROAS &amp; ROI.</p>
+            </div>
+            <button class="pillar-go" type="button" data-open-cat="dm">Explore works &rarr;</button>
+          </div>
+          <div class="pillar-card">
+            <div>
+              <strong>Graphic Design</strong>
+              <p>High-converting commercial ad visuals, editorial product campaigns, brand collateral, menu brochures, event flyers, and merchandise crafted in Photoshop &amp; Canva.</p>
+            </div>
+            <button class="pillar-go" type="button" data-open-cat="gd">Explore works &rarr;</button>
+          </div>
+          <div class="pillar-card">
+            <div>
+              <strong>Web Design</strong>
+              <p>Corporate portals, e-commerce product catalogs, and partnership landing pages built on WordPress &amp; WooCommerce for brand trust and fast lead conversion.</p>
+            </div>
+            <button class="pillar-go" type="button" data-open-cat="web">Explore works &rarr;</button>
+          </div>
+        </div>
       </div>
 
       <div class="cv-sec">
@@ -2058,9 +2527,9 @@ body.is-case .nav-case.prev.dim {
       </div>
 
       <div class="sheet-actions">
-        <button class="btn-solid" type="button" id="cv-to-campaigns">View Campaign Results</button>
+        <button class="btn-solid" type="button" id="cv-to-campaigns">Explore Portfolio</button>
         <button class="btn-outline" type="button" id="cv-to-contact">Discuss a Project</button>
-        <a class="btn-outline" href="https://achmad-aditya.vercel.app/" target="_blank" rel="noopener noreferrer">Full Dashboards (achmad-aditya.vercel.app)</a>
+        <a class="btn-outline" href="https://drive.google.com/drive/folders/1RqkrUulfvmYnjmwIfHn-t-osy_R_j3SD" target="_blank" rel="noopener noreferrer">Full Google Drive Archive &#8599;</a>
       </div>
     </div>
   </div>
@@ -2073,7 +2542,7 @@ body.is-case .nav-case.prev.dim {
       <div>
         <div class="sheet-eyebrow">Let’s Grow Your Revenue</div>
         <h2 class="sheet-title" id="contact-title">DISCUSS A PROJECT</h2>
-        <div class="sheet-sub">Paid Ads Management · Marketplace Scaling · Conversion Funnels</div>
+        <div class="sheet-sub">Digital Marketing · Graphic Design · Web Design</div>
       </div>
       <button class="sheet-close" type="button" data-close aria-label="Close contact dialog">&times;</button>
     </div>
@@ -2136,30 +2605,95 @@ body.is-case .nav-case.prev.dim {
     badge: 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(CF + 'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png') + '&w=1200&q=85'
   };
 
+  const CAT_START = { dm: 0, gd: 4, web: 8 };
+
   const CASES = [
+    // Category 1: Digital Marketing (Paid Ads & E-commerce Growth)
     {
+      cat: 'dm', catLabel: 'DIGITAL MARKETING', pos: 1, total: 4,
       title: 'SHOPEE ADS',
-      rows: ['SPEND RP12.9M', 'ROAS 10.79×', '3 MONTHS'],
+      rows: ['DIGITAL MARKETING', 'SPEND RP12.9M', 'ROAS 10.79× · 3 MO'],
       key: '// shopee ads',
-      text: '\u2014 Rp139.4M ad-attributed sales from Rp12.9M spend, driving 38K clicks (3.33% CTR) and 2K orders.'
+      text: '\u2014 Rp139.4M ad-attributed sales from Rp12.9M spend, driving 38K clicks (3.33% CTR) and 2K+ orders.'
     },
     {
+      cat: 'dm', catLabel: 'DIGITAL MARKETING', pos: 2, total: 4,
       title: 'TIKTOK GMV MAX',
-      rows: ['SPEND RP7.0M', 'ROI 6.54 (+131%)', 'E-COMMERCE'],
+      rows: ['DIGITAL MARKETING', 'SPEND RP7.0M', 'ROI 6.54 (+131%)'],
       key: '// tiktok gmv max',
       text: '\u2014 1,386 orders (+70% vs prior 3 months) while cutting cost per order by 65.6% down to Rp5,081.'
     },
     {
+      cat: 'dm', catLabel: 'DIGITAL MARKETING', pos: 3, total: 4,
       title: 'GOOGLE ADS',
-      rows: ['SPEND RP34.6M', '6.72% CTR', 'SEM SEARCH'],
+      rows: ['DIGITAL MARKETING', 'SPEND RP34.6M', '6.72% CTR · SEM'],
       key: '// google ads',
       text: '\u2014 high-intent search campaigns delivering 395K impressions and 26.5K qualified clicks at 6.72% CTR.'
     },
     {
+      cat: 'dm', catLabel: 'DIGITAL MARKETING', pos: 4, total: 4,
       title: 'META ADS',
-      rows: ['E-BOOK FUNNEL', '727 PURCHASES', 'AUG–NOV 2026'],
+      rows: ['DIGITAL MARKETING', 'E-BOOK FUNNEL', '727 PURCHASES'],
       key: '// meta ads',
       text: '\u2014 pixel-tracked e-book funnel converting 727 purchases at Rp439 on Rp319K spend, plus Rp9/ThruPlay reach.'
+    },
+    // Category 2: Graphic Design
+    {
+      cat: 'gd', catLabel: 'GRAPHIC DESIGN', pos: 1, total: 4,
+      title: 'ATHLETIC ADS',
+      rows: ['GRAPHIC DESIGN', 'ASICS & ORTUSEIGHT', 'AD CAMPAIGNS'],
+      key: '// athletic campaigns',
+      text: '\u2014 high-impact sports advertising visuals combining dynamic product photography, bold typography, and conversion CTAs.'
+    },
+    {
+      cat: 'gd', catLabel: 'GRAPHIC DESIGN', pos: 2, total: 4,
+      title: 'LUXURY & BEAUTY',
+      rows: ['GRAPHIC DESIGN', 'WARDAH & APFRA', 'EDITORIAL VISUAL'],
+      key: '// luxury & beauty',
+      text: '\u2014 clean clinical skincare and minimalist fashion editorial layouts crafted for high-conversion social and digital ads.'
+    },
+    {
+      cat: 'gd', catLabel: 'GRAPHIC DESIGN', pos: 3, total: 4,
+      title: 'HERITAGE PRINT',
+      rows: ['GRAPHIC DESIGN', 'BULOVA & LEE', 'BRAND CAMPAIGN'],
+      key: '// heritage print',
+      text: '\u2014 timeless editorial print compositions pairing sharp headline hierarchy with classic lifestyle imagery.'
+    },
+    {
+      cat: 'gd', catLabel: 'GRAPHIC DESIGN', pos: 4, total: 4,
+      title: 'PRINT & COLLATERAL',
+      rows: ['GRAPHIC DESIGN', 'BROCHURE · FLYER', 'CLIENT WORKS'],
+      key: '// print & collateral',
+      text: '\u2014 commercial product brochures, event flyers, and travel merchandise designed for Indonesian brands and organizations.'
+    },
+    // Category 3: Web Design
+    {
+      cat: 'web', catLabel: 'WEB DESIGN', pos: 1, total: 4,
+      title: 'HASSANA FOOD',
+      rows: ['WEB DESIGN', 'HASSANA.CO.ID', 'CORPORATE WEB'],
+      key: '// hassana.co.id',
+      text: '\u2014 corporate and investor-relations website for PT Hassana Boga Sejahtera featuring press releases, brand story, and product range.'
+    },
+    {
+      cat: 'web', catLabel: 'WEB DESIGN', pos: 2, total: 4,
+      title: 'NAYZ OFFICIAL',
+      rows: ['WEB DESIGN', 'NAYZ.CO.ID', 'BRAND & CATALOG'],
+      key: '// nayz official',
+      text: '\u2014 organic MPASI baby food brand website built around clean product discovery, nutrition storytelling, and parent trust.'
+    },
+    {
+      cat: 'web', catLabel: 'WEB DESIGN', pos: 3, total: 4,
+      title: 'NAYZ SPOT GO',
+      rows: ['WEB DESIGN', 'PARTNERSHIP LP', 'CONVERSION UX'],
+      key: '// nayz spot go',
+      text: '\u2014 franchise partnership landing page engineered for lead capture with profit simulation, package tiers, and instant CTA flow.'
+    },
+    {
+      cat: 'web', catLabel: 'WEB DESIGN', pos: 4, total: 4,
+      title: 'RAISHA GROSIR',
+      rows: ['WEB DESIGN', 'B2B E-COMMERCE', 'WHOLESALE WEB'],
+      key: '// raisha collection',
+      text: '\u2014 B2B wholesale and reseller storefront built for clear value proposition, distributor trust, and fast WhatsApp inquiry.'
     }
   ];
 
@@ -2200,6 +2734,7 @@ body.is-case .nav-case.prev.dim {
   const descNum = desc.querySelector('.num');
   const prevBtn = document.querySelector('.nav-case.prev');
   const nextBtn = document.querySelector('.nav-case.next');
+  const catBtns = [...document.querySelectorAll('.cat-btn')];
 
   const mWm = document.querySelector('.m-wm');
   const mScript = document.querySelector('.m-script');
@@ -2247,7 +2782,7 @@ body.is-case .nav-case.prev.dim {
     if (openModal) setModal(null);
   }
 
-  // Fill case copy
+  // Fill case copy & sync category pills
   function fillCase(i) {
     const c = CASES[i];
     ticketTitle.textContent = c.title;
@@ -2256,11 +2791,16 @@ body.is-case .nav-case.prev.dim {
     });
     descKey.textContent = c.key;
     descP.textContent = c.text;
-    descNum.textContent = `${String(i + 1).padStart(2, '0')} / ${String(CASES.length).padStart(2, '0')}`;
+    descNum.textContent = `${String(c.pos).padStart(2, '0')} / ${String(c.total).padStart(2, '0')} · ${c.catLabel}`;
     prevBtn.classList.toggle('dim', i === 0);
+    catBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.cat === c.cat));
     if (window.innerWidth <= 820) {
       root.style.setProperty('--th', ticket.offsetHeight + 'px');
     }
+  }
+
+  function setActiveDash(i) {
+    dashes.forEach((el, k) => el.classList.toggle('is-active', k === i));
   }
 
   // Frame fitting
@@ -2275,7 +2815,7 @@ body.is-case .nav-case.prev.dim {
       const navH = 0.022 * H + 42 + 22;
       const ticketHeight = ticket.offsetHeight || 160;
       const descHeight = desc.offsetHeight || 60;
-      const uiBottom = 62 + ticketHeight + 18 + Math.max(60, descHeight) + 14;
+      const uiBottom = 94 + ticketHeight + 14 + Math.max(60, descHeight) + 12;
       const s = Math.min((W - 28) / 905, Math.max(0.2, (H - navH - uiBottom) / (762 - 95)));
       return { s, x: W / 2 - 720 * s, y: H - navH - 762 * s };
     }
@@ -2285,8 +2825,8 @@ body.is-case .nav-case.prev.dim {
     if (m === 'hero') {
       return { s: cover, x: (W - 1440 * cover) / 2, y: 0 };
     }
-    const top = 66 * u;
-    const fit = (H - top - 28 * u) / (762 - 79);
+    const top = 92 * u;
+    const fit = (H - top - 24 * u) / (762 - 79);
     let s, y;
     if (fit >= cover) {
       s = cover;
@@ -2624,13 +3164,13 @@ body.is-case .nav-case.prev.dim {
   }
 
   // Hero -> Laptop Dive (GPU-composited transform + opacity only, 60/120fps)
-  async function toCase() {
+  async function toCase(targetIdx = 0) {
     if (busy || mode !== 'hero') return;
     closeModals();
     busy = true;
     body.classList.add('busy');
 
-    fillCase(0);
+    fillCase(targetIdx);
     heroOut();
     await wait(d(120));
 
@@ -2683,11 +3223,11 @@ body.is-case .nav-case.prev.dim {
     caseplate.style.transform = '';
     caseplate.style.opacity = '1';
 
-    await arriveCase();
+    await arriveCase(targetIdx);
   }
 
-  async function arriveCase() {
-    idx = 0;
+  async function arriveCase(targetIdx = 0) {
+    idx = targetIdx;
     mode = 'case';
     body.classList.add('is-case');
 
@@ -2709,19 +3249,20 @@ body.is-case .nav-case.prev.dim {
 
     dashes.forEach((el, k) => {
       cancelAnims(el);
-      el.style.opacity = k === 0 ? '' : '0';
+      el.style.opacity = k === targetIdx ? '' : '0';
     });
+    setActiveDash(targetIdx);
 
-    dashes[0].animate(
+    dashes[targetIdx].animate(
       [
         { opacity: 0, transform: 'scale(1.05)' },
         { opacity: 1, transform: 'scale(1)' }
       ],
       { duration: d(650), easing: EASE, fill: 'forwards' }
     );
-    animateDashBars(dashes[0]);
+    animateDashBars(dashes[targetIdx]);
 
-    caseIn(0, true);
+    caseIn(targetIdx, true);
 
     await wait(d(650));
     busy = false;
@@ -2731,7 +3272,7 @@ body.is-case .nav-case.prev.dim {
 
   // Switching cases
   async function swapTo(n) {
-    if (busy || mode !== 'case') return;
+    if (busy || mode !== 'case' || n === idx) return;
     busy = true;
     body.classList.add('busy');
 
@@ -2743,13 +3284,14 @@ body.is-case .nav-case.prev.dim {
 
     const fadeOld = oldDash.animate(
       [{ opacity: 1 }, { opacity: 0 }],
-      { duration: d(350), easing: 'ease-out', fill: 'forwards' }
+      { duration: d(300), easing: 'ease-out', fill: 'forwards' }
     ).finished.catch(() => {});
 
     await Promise.all([caseOut(), fadeOld]);
 
     cancelAnims(oldDash);
     oldDash.style.opacity = '0';
+    setActiveDash(n);
 
     cancelAnims(flash);
     flash.animate(
@@ -2758,22 +3300,22 @@ body.is-case .nav-case.prev.dim {
         { opacity: 0.35, offset: 0.25 },
         { opacity: 0, offset: 1 }
       ],
-      { duration: d(420), easing: 'ease-out' }
+      { duration: d(400), easing: 'ease-out' }
     );
 
     cancelAnims(newDash);
     newDash.animate(
       [
-        { opacity: 0, transform: 'scale(1.04)' },
+        { opacity: 0, transform: 'scale(1.03)' },
         { opacity: 1, transform: 'scale(1)' }
       ],
-      { duration: d(500), easing: EASE, fill: 'forwards' }
+      { duration: d(460), easing: EASE, fill: 'forwards' }
     );
     animateDashBars(newDash);
 
     caseIn(n, false);
 
-    await wait(d(520));
+    await wait(d(480));
     busy = false;
     body.classList.remove('busy');
   }
@@ -2789,6 +3331,7 @@ body.is-case .nav-case.prev.dim {
     const OUT = 'cubic-bezier(.4, 0, .2, 1)';
 
     caseOut();
+    setActiveDash(-1);
 
     cancelAnims(screen);
     const screenOut = screen.animate(
@@ -2976,6 +3519,23 @@ body.is-case .nav-case.prev.dim {
 
   prevBtn.addEventListener('click', goPrev);
   nextBtn.addEventListener('click', goNext);
+
+  catBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = CAT_START[btn.dataset.cat] ?? 0;
+      if (mode === 'hero') toCase(target);
+      else swapTo(target);
+    });
+  });
+
+  document.querySelectorAll('[data-open-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = CAT_START[btn.dataset.openCat] ?? 0;
+      closeModals();
+      if (mode === 'hero') toCase(target);
+      else swapTo(target);
+    });
+  });
 
   // Modal close / internal navigation / copy buttons
   [modalCv, modalContact].forEach(m => {
