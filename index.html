@@ -408,9 +408,10 @@ body.modal-open .badge .hit {
 }
 
 .dash-top {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, .09);
   padding-bottom: 14px;
 }
@@ -419,6 +420,7 @@ body.modal-open .badge .hit {
   display: flex;
   align-items: center;
   gap: 8px;
+  justify-self: start;
 }
 
 .dash-dots i {
@@ -434,6 +436,7 @@ body.modal-open .badge .hit {
 .dash-dots i:nth-child(3) { background: #28c840; }
 
 .dash-pill {
+  justify-self: center;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -446,6 +449,7 @@ body.modal-open .badge .hit {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent, #7ce8b4);
+  white-space: nowrap;
 }
 
 .dash-pill::before {
@@ -458,11 +462,14 @@ body.modal-open .badge .hit {
 }
 
 .dash-period {
+  justify-self: end;
+  text-align: right;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: rgba(255, 255, 255, .52);
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .dash-hero {
@@ -1060,7 +1067,7 @@ body.modal-open .hint {
   color: var(--ink);
   border-radius: calc(3 * var(--n));
   box-shadow: 0 calc(18 * var(--n)) calc(40 * var(--n)) rgba(0, 0, 0, .28);
-  padding: calc(26 * var(--n)) calc(34 * var(--n)) 0 calc(44 * var(--n));
+  padding: calc(28 * var(--n)) calc(44 * var(--n)) 0 calc(44 * var(--n));
   transform-origin: 50% 0;
   opacity: 0;
   pointer-events: none;
@@ -1084,11 +1091,12 @@ body.modal-open .hint {
   margin: 0;
   font-family: 'Anton', sans-serif;
   font-weight: 400;
-  font-size: calc(46 * var(--n));
-  line-height: 1;
+  font-size: calc(36 * var(--n));
+  line-height: 1.05;
   letter-spacing: -0.01em;
   white-space: nowrap;
   color: var(--ink);
+  transform-origin: 0 50%;
 }
 
 .ticket .rows {
@@ -1804,7 +1812,7 @@ body.is-case .nav-case.prev.dim {
     width: min(86vw, 360px);
     height: auto;
     translate: -50% 0;
-    padding: 20px 26px 14px 36px;
+    padding: 20px 34px 14px 34px;
     border-radius: 3px;
     box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
   }
@@ -1821,7 +1829,7 @@ body.is-case .nav-case.prev.dim {
   .ticket .h4 { right: 10px; bottom: 10px; }
 
   .ticket h2 {
-    font-size: 36px;
+    font-size: 30px;
   }
 
   .ticket .rows {
@@ -2786,6 +2794,11 @@ body.is-case .nav-case.prev.dim {
   function fillCase(i) {
     const c = CASES[i];
     ticketTitle.textContent = c.title;
+    ticketTitle.style.transform = '';
+    const maxW = ticket.clientWidth - parseFloat(getComputedStyle(ticket).paddingLeft) - parseFloat(getComputedStyle(ticket).paddingRight);
+    if (maxW > 0 && ticketTitle.scrollWidth > maxW) {
+      ticketTitle.style.transform = `scale(${(maxW / ticketTitle.scrollWidth).toFixed(3)})`;
+    }
     c.rows.forEach((txt, k) => {
       if (ticketRows[k]) ticketRows[k].textContent = txt;
     });
